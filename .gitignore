@@ -1,0 +1,16 @@
+# built mods and release archives are huge -> GitHub Releases / Workshop, not git
+release/
+*.zip
+*.dds
+*.tga
+# scratch / working copy with previews and logs
+hoi4_crisp_build/
+tools/**/__pycache__/
+__pycache__/
+*.log
+font_report.json
+tex_errors.txt
+preview/
+dist/
+build_out/
+*.spec
