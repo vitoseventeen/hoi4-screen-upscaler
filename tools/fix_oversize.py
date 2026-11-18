@@ -1,14 +1,19 @@
 """GPUs can't load textures wider/taller than 16384 px. Animated frame strips can exceed that after upscaling.
-Fix: drop every second frame (keeping the last one) and halve the fps so the animation keeps its duration.
+
+Fix: keep ALL frames (the engine may show a frame by number - dropping frames left the operative event window
+without background), shrink the strip until it fits, and give every interface element that uses the sprite a
+`scale` that draws it at the intended size again.
 
 usage: python fix_oversize.py <mod_dir>
 """
 import os, re, sys, struct
-import numpy as np
 from PIL import Image
 from ddsio import read_any, write_any
 
 LIMIT = 16384
+
+BLOCK = re.compile(r'(frameAnimatedSpriteType|spriteType)\s*=\s*\{', re.I)
+ELEM = re.compile(r'\b(iconType|buttonType|guiButtonType)\s*=\s*\{', re.I)
 
 
 def dims(p):
@@ -17,27 +22,69 @@ def dims(p):
     return w, h
 
 
-BLOCK = re.compile(r'(frameAnimatedSpriteType|spriteType)\s*=\s*\{', re.I)
+def _blocks(text, rx):
+    """Full text of every `key = { ... }` block matched by rx (braces balanced, # comments ignored)."""
+    nc = re.sub(r'#[^\n]*', lambda m: ' ' * len(m.group()), text)  # same length, comments blanked
+    for m in rx.finditer(nc):
+        i, depth = m.end(), 1
+        while depth and i < len(nc):
+            depth += {'{': 1, '}': -1}.get(nc[i], 0)
+            i += 1
+        yield text[m.start():i], nc[m.start():i]
+
+
+def _scale_users(mod, sprite, factor, log):
+    """Multiply (or add) `scale` on interface elements that draw `sprite`."""
+    pat = re.compile(r'(spriteType|quadTextureSprite)\s*=\s*"?%s"?(?=\s|$|\})' % re.escape(sprite), re.I)
+    files = {}
+    for dp, dn, fn in os.walk(os.path.join(mod, 'interface')):
+        for f in fn:
+            if f.lower().endswith('.gui'):
+                files[os.path.join(dp, f)] = None
+    try:  # .gui files the build did not change are not in the mod yet
+        from common import vfs
+        for key, (rel, ab) in vfs('interface', ('.gui',)).items():
+            dst = os.path.join(mod, rel)
+            if dst not in files and sprite.lower() in open(ab, 'rb').read().decode('latin-1').lower():
+                files[dst] = ab
+    except Exception:
+        pass
+    n = 0
+    for dst, src in files.items():
+        text = open(src or dst, 'rb').read().decode('latin-1')
+        if sprite.lower() not in text.lower():
+            continue
+        out = text
+        for blk, clean in _blocks(text, ELEM):
+            if not pat.search(clean):
+                continue
+            sm = re.search(r'(\bscale\s*=\s*)(\d+(?:\.\d+)?)', clean, re.I)  # same length as blk
+            if sm:
+                nb = blk[:sm.start()] + sm.group(1) + ('%.4f' % (float(sm.group(2)) * factor)) + blk[sm.end():]
+            else:
+                k = blk.find('{') + 1
+                nb = blk[:k] + '\n\t\t\tscale = %.4f' % factor + blk[k:]
+            out = out.replace(blk, nb, 1)
+            n += 1
+        if out != text:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            open(dst, 'wb').write(out.encode('latin-1'))
+    log('  %s: scale x%.4f on %d element(s)' % (sprite, factor, n))
+    return n
+
+
 def run(mod, log=print):
     fixed = 0
     for dp, dn, fn in os.walk(os.path.join(mod, 'interface')):
         for f in fn:
             if not f.lower().endswith('.gfx'):
                 continue
-            path = os.path.join(dp, f)
-            text = open(path, 'rb').read().decode('latin-1')
-            out = text
-            for m in BLOCK.finditer(text):
-                # find matching brace
-                i = m.end()
-                depth = 1
-                while depth and i < len(text):
-                    depth += {'{': 1, '}': -1}.get(text[i], 0)
-                    i += 1
-                block = text[m.start():i]
-                tf = re.search(r'texturefile\s*=\s*"([^"]+)"', block, re.I)
-                nf = re.search(r'noOfFrames\s*=\s*(\d+)', block, re.I)
-                if not tf or not nf:
+            text = open(os.path.join(dp, f), 'rb').read().decode('latin-1')
+            for block, clean in _blocks(text, BLOCK):
+                tf = re.search(r'texturefile\s*=\s*"([^"]+)"', clean, re.I)
+                nf = re.search(r'noOfFrames\s*=\s*(\d+)', clean, re.I)
+                nm = re.search(r'name\s*=\s*"([^"]+)"', clean, re.I)
+                if not tf or not nf or not nm:
                     continue
                 rel = re.sub(r'/+', '/', tf.group(1).replace('\\', '/'))
                 tp = os.path.join(mod, rel)
@@ -48,21 +95,13 @@ def run(mod, log=print):
                 if w <= LIMIT or n < 2:
                     continue
                 fw = w // n
-                arr = np.asarray(read_any(tp)[0])
-                keep = list(range(n - 1, -1, -2))[::-1]  # every 2nd frame, always including the last
-                while len(keep) * fw > LIMIT:
-                    keep = keep[1::2] if keep[-1] in keep[1::2] else keep[::2]
-                strip = np.concatenate([arr[:, k * fw:(k + 1) * fw] for k in keep], axis=1)
-                write_any(tp, Image.fromarray(strip, 'RGBA'))
-                nb = re.sub(r'(noOfFrames\s*=\s*)\d+', lambda mm: mm.group(1) + str(len(keep)), block, flags=re.I)
-                ratio = len(keep) / n
-                nb = re.sub(r'(animation_rate_fps\s*=\s*)(\d+(?:\.\d+)?)',
-                            lambda mm: mm.group(1) + str(max(1, round(float(mm.group(2)) * ratio))), nb, flags=re.I)
-                out = out.replace(block, nb)
+                nfw = LIMIT // n  # widest frame that still fits all n frames
+                nh = max(1, round(h * nfw / fw))
+                im = read_any(tp)[0].convert('RGBa').resize((nfw * n, nh), Image.LANCZOS).convert('RGBA')
+                write_any(tp, im)
+                _scale_users(mod, nm.group(1), fw / nfw, log)
                 fixed += 1
-                log('fixed ' + rel + ' ' + '%d frames -> %d, width %d -> %d' % (n, len(keep), w, strip.shape[1]))
-            if out != text:
-                open(path, 'wb').write(out.encode('latin-1'))
+                log('fixed %s: all %d frames kept, width %d -> %d' % (rel, n, w, nfw * n))
     log('oversize strips fixed: %d' % fixed)
     return fixed
 

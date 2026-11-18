@@ -82,6 +82,21 @@ def process_text(text, kind, F):
     return ''.join(out), len(edits)
 
 
+def patch_text(text):
+    """Small layout fixes that don't depend on the scale.
+
+    continuous_focus_window: its position comes from `continuous_focus_position` in common/national_focus (pixels,
+    not scaled - editing common/ would change the ironman/achievement checksum). At xF the tree is F times larger,
+    so the panel can land on top of focuses. Making it moveable lets the player drag it aside.
+    """
+    m = re.search(r'name\s*=\s*"continuous_focus_window"', text)
+    if not m or re.search(r'moveable\s*=\s*yes', text[m.end():m.end() + 400]):
+        return text
+    tail = text[m.end():]
+    tail = re.sub(r'\n[ \t]*drag_scroll\s*=\s*\{[^}]*\}', '', tail, count=1)  # dragging moves the panel instead
+    return text[:m.end()] + '\n\t\t\t\t\tmoveable = yes' + tail
+
+
 def main(F, mod):
     files = vfs('interface', ('.gui', '.gfx'))
     total = 0
@@ -90,6 +105,9 @@ def main(F, mod):
         kind = 'gui' if rel.lower().endswith('.gui') else 'gfx'
         text = open(ab, 'rb').read().decode('latin-1')
         new, n = process_text(text, kind, F)
+        patched = patch_text(new or text) if kind == 'gui' else (new or text)
+        if patched != (new or text):
+            new, n = patched, n + 1
         if new is None:
             continue
         dst = os.path.join(mod, rel)

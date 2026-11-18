@@ -29,8 +29,10 @@
 - **Half-transparent focus tree, artifacts behind the top bar.** Texture paths in `.gfx` files use `//`, `\\`
   or a `.tga` name for a `.dds` file; those sprites were not scaled while their borders were.
   Solution: normalise paths, try other extensions.
-- **"Spy caught" event window without background.** A 24-frame animation strip became 17736 px wide at x1.4,
-  above the GPU limit of 16384 px. Solution: keep every second frame and halve the animation speed.
+- **"Spy caught" / "operative killed" event window without background.** A 24-frame animation strip became
+  17736 px wide at x1.4, above the GPU limit of 16384 px. The first fix dropped every second frame, but the game
+  shows a frame by its number, so the window stayed empty. Now all frames are kept: the strip is shrunk until it
+  fits and the elements that draw it get a matching `scale` (Millennium Dawn had a second such strip).
 - **Font too bold.** Fitting a TTF against blurry low-resolution originals picks a heavier weight.
   Solution: one weight lighter by default; letter spacing from the TTF, never wider than the original layout.
 - **Leader portraits too small.** Portraits are drawn at texture size times the element scale; `gfx/leaders`
@@ -64,6 +66,9 @@
   checksum), e.g. tooltip width. Long texts may wrap more or overflow at x1.4.
 - Chinese, Japanese and Korean fonts are only upscaled.
 - Scripted GUIs that set pixel positions from script files in `common/` are not scaled.
+- **Continuous focus panel.** Its position comes from `continuous_focus_position` in `common/national_focus`
+  (pixels). The focus tree is scaled, that number is not, so the panel can cover focuses. Changing `common/` would
+  break the achievement checksum, so instead the panel is made moveable: drag it aside with the mouse.
 
 ## How this was made
 This project was developed with the help of an AI assistant (Claude by Anthropic, used through Claude Code):

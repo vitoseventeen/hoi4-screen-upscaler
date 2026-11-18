@@ -54,7 +54,11 @@ Mod naming: `crisp_ui_<scale>` for vanilla, `crisp_ui_<scale>_<playset>` when pl
   and advances = min(TTF advance, original*F) so text never gets wider than the layout.
 
 - GPU texture limit is 16384 px: `gfx/interface/events/event_operative_bg.dds` (24-frame strip, 12672 px) exceeded it
-  at x1.4 -> spy-caught event window had no background. Fixed by `fix_oversize.py`.
+  at x1.4. Dropping frames does NOT work (the engine shows a frame by index -> empty window). `fix_oversize.py`
+  keeps all frames, shrinks the strip to fit and multiplies/adds `scale` on the elements using the sprite.
+  Parse .gfx with comments blanked: vanilla has commented-out duplicates of sprites.
+- `continuous_focus_position` (common/national_focus, pixels) is not scaled and can't be (checksum).
+  `scale_gui.patch_text()` makes `continuous_focus_window` moveable (and drops its drag_scroll) instead.
 - Bitmap fonts can't be switched at runtime; custom fonts are a build-time option (CHANGE_FONT.bat / GUI).
 - Some mods (Equestria at War) ship PNG files with a .dds extension; `ddsio.read_dds` sniffs the content.
 - Mods without interface/gfx UI dirs are filtered by `crisp.mod_has_ui()` and don't trigger rebuilds.
