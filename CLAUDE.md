@@ -58,7 +58,7 @@ Mod naming: `crisp_ui_<scale>` for vanilla, `crisp_ui_<scale>_<playset>` when pl
   keeps all frames, shrinks the strip to fit and multiplies/adds `scale` on the elements using the sprite.
   Parse .gfx with comments blanked: vanilla has commented-out duplicates of sprites.
 - `continuous_focus_position` (common/national_focus, pixels) is not scaled and can't be (checksum).
-  `scale_gui.patch_text()` makes `continuous_focus_window` moveable (and drops its drag_scroll) instead.
+  `moveable = yes` on `continuous_focus_window` was tried: it jumps once to a random place and sticks - don't.
 - Bitmap fonts can't be switched at runtime; custom fonts are a build-time option (CHANGE_FONT.bat / GUI).
 - Some mods (Equestria at War) ship PNG files with a .dds extension; `ddsio.read_dds` sniffs the content.
 - Mods without interface/gfx UI dirs are filtered by `crisp.mod_has_ui()` and don't trigger rebuilds.

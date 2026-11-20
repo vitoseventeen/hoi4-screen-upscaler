@@ -66,9 +66,9 @@
   checksum), e.g. tooltip width. Long texts may wrap more or overflow at x1.4.
 - Chinese, Japanese and Korean fonts are only upscaled.
 - Scripted GUIs that set pixel positions from script files in `common/` are not scaled.
-- **Continuous focus panel.** Its position comes from `continuous_focus_position` in `common/national_focus`
-  (pixels). The focus tree is scaled, that number is not, so the panel can cover focuses. Changing `common/` would
-  break the achievement checksum, so instead the panel is made moveable: drag it aside with the mouse.
+- **Continuous focus panel can cover focuses.** Its position comes from `continuous_focus_position` in
+  `common/national_focus` (pixels). The focus tree is scaled, that number is not. Changing `common/` would break the
+  achievement checksum. Making the panel moveable was tried and does not work (it jumps once and then sticks).
 
 ## How this was made
 This project was developed with the help of an AI assistant (Claude by Anthropic, used through Claude Code):
