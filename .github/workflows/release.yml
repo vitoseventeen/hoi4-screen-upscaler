@@ -1,0 +1,56 @@
+name: Build CrispUI.exe
+
+# Push a tag like v1.1 -> the exe is built and attached to a GitHub Release with that name.
+# "Run workflow" by hand -> the exe is only built and kept as a download of that run (no release).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install libraries
+        run: pip install -r requirements.txt pyinstaller
+
+      - name: Check the window texts
+        working-directory: tools
+        run: python -c "import i18n; i18n.check(); print(len(i18n.LANGS), 'languages ok')"
+
+      - name: Build the exe
+        working-directory: tools
+        run: >
+          python -m PyInstaller --clean --noconfirm --onefile --windowed --name CrispUI
+          --icon icon.ico --add-data "ttf;ttf" --add-data "icon.png;."
+          --hidden-import scipy.ndimage crisp_ui_app.py
+
+      - name: Checksum
+        working-directory: tools/dist
+        shell: bash
+        run: sha256sum CrispUI.exe | tee CrispUI.exe.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrispUI
+          path: |
+            tools/dist/CrispUI.exe
+            tools/dist/CrispUI.exe.sha256
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" tools/dist/CrispUI.exe tools/dist/CrispUI.exe.sha256
+          --title "Crisp UI $GITHUB_REF_NAME" --generate-notes
