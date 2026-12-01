@@ -18,10 +18,14 @@ Game version at build time: 1.19.5 (Operation Postern). Language tested: Russian
   `settings.txt` gui_scale), CLI (`build`, `playset`), `PRESETS` / `SCREENS` / `SCALE_VALUES`.
   Writes `crisp_build.json` (scale, mods, game version, mod fingerprints, font, cjk) into the mod:
   `is_current()` -> nothing to do, `same_build()` -> fonts only, `outdated_info()` -> game/mod updated.
-- `tools/crisp_ui_app.py` - Tk GUI (also the exe), English/Russian (`STR` dict, choice saved in
-  `%APPDATA%/CrispUI/config.json`), per-monitor DPI aware, single instance (named mutex).
-  Size: Recommended (read-only presets) or Custom (screen + read-only spinbox) - nothing typed, nothing to parse.
-  Hidden flags: `--selftest out.png`, `--install SCALE [--playset NAME]`.
+- `tools/crisp_ui_app.py` - Tk GUI (also the exe): dark two-column window, left size / font / playset and one
+  Install button, right the preview. Per-monitor DPI aware, single instance (named mutex), language choice in
+  `%APPDATA%/CrispUI/config.json`. Size: preset list, or "Custom size" = typed screen resolution (digits only,
+  the height suggests the size) + read-only spinbox. Tk objects (PhotoImage) are only created in `pump()` on the
+  main thread - doing it in a worker gave "main thread is not in main loop".
+  The preview caches font fits in `%APPDATA%/CrispUI/fit_cache.json` (`fontgen.cached_fit`, 11 s -> under 1 s).
+  Hidden flags: `--selftest out.png` (opens the window in every language), `--install SCALE [--playset NAME]`.
+- `tools/i18n.py` - window texts in 11 languages (`STR`, `LANGS`); `check()` compares keys and %-placeholders.
 - `tools/common.py` - game/Steam/Documents auto-detection (Win/macOS/Linux), virtual filesystem (game + DLC + playset mods)
 - `tools/scale_gui.py` - multiplies geometry keys (position, size, borderSize, maxWidth, margins, @vars)
 - `tools/upscale_tex.py` - upscales sprite textures (+ `gfx/leaders`); `compress=True` -> DXT1/DXT5 for >=128x128 (4K builds)
@@ -77,7 +81,8 @@ Mod naming: `crisp_ui_<scale>` for vanilla, `crisp_ui_<scale>_<playset>` when pl
   Crisp UI before Equestria at War, so EaW's unscaled .gui/.fnt won). `write_descriptor()` adds the scaled
   mods as `dependencies={...}` (their descriptor `name`), which forces Crisp UI to load after them.
 - Mods may contain BMFont glyphs with `id=-1` (Millennium Dawn typewriter fonts): skipped for TTF rendering.
-- PyInstaller caches compiled modules: always build the exe with `--clean`.
+- PyInstaller caches compiled modules: always build the exe with `--clean` (`python -m PyInstaller`, the
+  `pyinstaller` script is not on PATH here).
 
 ## Known limitations / ideas to improve
 - Icons are upscaled, not redrawn (no HD source) -> slightly soft. Could try an AI upscaler (Real-ESRGAN) in `upscale_tex.py`.

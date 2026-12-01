@@ -56,133 +56,7 @@ def scan_system_fonts():
     return dict(sorted(out.items(), key=lambda kv: kv[0].lower()))
 
 
-# ---------------------------------------------------------------- translations
-STR = {
-    'en': {
-        'help': 'Help', 'language': 'Language',
-        'game_folder': 'Game folder:', 'browse': 'Browse', 'ui_size': 'UI size:',
-        'font': 'Font', 'f_crisp': 'Crisp (default)', 'f_hoi4': 'Original HOI4 weight',
-        'f_system': 'System font', 'f_file': 'Font file', 'loading': '(loading...)', 'none_found': '(none found)',
-        'playset': 'Playset', 'scale_mods': 'Scale these mods too', 'preview': 'Preview', 'install': 'Install',
-        'mods_n': '%d mods', 'active': 'active', 'no_playsets': 'No playsets found',
-        'no_ui_mods': 'No interface mods - vanilla interface.', 'ignored': '(no UI, ignored: %s)',
-        'needs_gb': 'needs ~%s GB', 'left': '%d%%  ~%d min left',
-        'm_preset': 'Recommended', 'm_custom': 'Custom', 'screen': 'Screen:', 'scale': 'Size: x',
-        'custom_note': 'not tested: small misalignments are possible',
-        'game_missing': 'Game not found. Choose the game folder.', 'game': 'Game: %s',
-        'not_game': 'This is not a Hearts of Iron IV folder.', 'game_dialog': 'Hearts of Iron IV folder',
-        'font_dialog': 'Font file(s) - regular and optionally bold',
-        'choose_sys': 'Choose a system font.', 'choose_file': 'Choose a font file.',
-        'no_fonts': 'could not list system fonts: %s', 'no_db': 'Could not read launcher playsets: %s',
-        'out_game': 'The game was updated (%s -> %s). Press Install to rebuild.',
-        'out_mods': 'Mod updated: %s. Press Install to rebuild.',
-        'rendering': 'Rendering preview...', 'prev_ready': 'Preview ready.',
-        'close_launcher': 'Close the Paradox launcher and the game first.\n\nContinue anyway?',
-        'done': 'Done. %s is enabled, in-game UI scale set to 1.0.',
-        'current': '%s is already installed and up to date. It is enabled in the playset, in-game UI scale set to 1.0.', 'error': 'Error: %s',
-        'already': 'Crisp UI is already running.',
-        'stages': ['scaling interface layout', 'upscaling interface textures', 'upscaling portraits',
-                   'rendering fonts', 'final fixes'],
-        'pv_vanilla': 'Now: game UI scale x%s (blurry)', 'pv_crisp': 'With Crisp UI (sharp)', 'pv_zoom': 'Magnifier x3:',
-        'help_text': """Crisp UI makes the Hearts of Iron IV interface sharp.
-The game's UI scale stretches a small interface and blurs it.
-Crisp UI builds the interface at the size you choose, and the game runs at UI scale 1.0.
-
-1. Close the Paradox launcher and the game.
-
-2. UI size
-   Recommended: tested sizes. "1440p - x1.4" looks as big as the in-game UI scale 1.4.
-   The start value is chosen for your screen.
-   Custom: choose your screen, then any size from 1.0 to 2.5 in steps of 0.05.
-   It is built the same way, but not tested, so small misalignments are possible.
-
-3. Font
-   Crisp - default, sharp and slightly lighter than the original.
-   Original HOI4 weight - same thickness as the game.
-   System font / Font file - any font with Cyrillic and Latin letters.
-   The preview shows a game button and text at real size on your screen:
-   left - the game with its own UI scale (blurry), right - with Crisp UI (sharp), below - a 3x magnifier.
-
-4. Mods
-   Choose the launcher playset you play with. Crisp UI is added to it and loads after its mods.
-   "Scale these mods too" also sharpens the interface of the mods in that playset.
-   After you change mods in the playset, press Install again.
-
-5. Install
-   First time: 5-15 minutes. If only the font changed: about 3 minutes.
-   The mod is enabled in the chosen playset and the in-game UI scale is set to 1.0.
-   Start the game from the launcher.
-
-Ironman and achievements work: only graphics and interface files are changed.
-
-After a game or mod update this window tells you: press Install again.
-To remove: disable "Crisp UI" in the launcher playset.
-Mod folder: Documents/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<size>
-""",
-    },
-    'ru': {
-        'help': 'Справка', 'language': 'Язык',
-        'game_folder': 'Папка игры:', 'browse': 'Обзор', 'ui_size': 'Размер UI:',
-        'font': 'Шрифт', 'f_crisp': 'Crisp (по умолчанию)', 'f_hoi4': 'Толщина как в HOI4',
-        'f_system': 'Системный шрифт', 'f_file': 'Файл шрифта', 'loading': '(загрузка...)', 'none_found': '(не найдено)',
-        'playset': 'Плейсет', 'scale_mods': 'Увеличить и эти моды', 'preview': 'Превью', 'install': 'Установить',
-        'mods_n': 'модов: %d', 'active': 'активный', 'no_playsets': 'Плейсеты не найдены',
-        'no_ui_mods': 'Нет модов интерфейса - обычный интерфейс игры.', 'ignored': '(без интерфейса, пропущены: %s)',
-        'needs_gb': 'нужно ~%s ГБ', 'left': '%d%%  осталось ~%d мин',
-        'm_preset': 'Рекомендуемый', 'm_custom': 'Свой', 'screen': 'Экран:', 'scale': 'Размер: x',
-        'custom_note': 'не проверено: возможны мелкие смещения',
-        'game_missing': 'Игра не найдена. Укажи папку игры.', 'game': 'Игра: %s',
-        'not_game': 'Это не папка Hearts of Iron IV.', 'game_dialog': 'Папка Hearts of Iron IV',
-        'font_dialog': 'Файл(ы) шрифта - обычный и, если есть, жирный',
-        'choose_sys': 'Выбери системный шрифт.', 'choose_file': 'Выбери файл шрифта.',
-        'no_fonts': 'не удалось получить список шрифтов: %s', 'no_db': 'Не удалось прочитать плейсеты лаунчера: %s',
-        'out_game': 'Игра обновилась (%s -> %s). Нажми «Установить», чтобы пересобрать.',
-        'out_mods': 'Обновился мод: %s. Нажми «Установить», чтобы пересобрать.',
-        'rendering': 'Рисую превью...', 'prev_ready': 'Превью готово.',
-        'close_launcher': 'Сначала закрой лаунчер Paradox и игру.\n\nВсё равно продолжить?',
-        'done': 'Готово. %s включён, масштаб интерфейса в игре выставлен на 1.0.',
-        'current': '%s уже установлен и актуален. Он включён в плейсете, масштаб интерфейса в игре - 1.0.', 'error': 'Ошибка: %s',
-        'already': 'Crisp UI уже запущен.',
-        'stages': ['увеличиваю разметку интерфейса', 'увеличиваю текстуры интерфейса', 'увеличиваю портреты',
-                   'рисую шрифты', 'последние исправления'],
-        'pv_vanilla': 'Сейчас: масштаб игры x%s (мыльно)', 'pv_crisp': 'С Crisp UI (чётко)', 'pv_zoom': 'Лупа x3:',
-        'help_text': """Crisp UI делает интерфейс Hearts of Iron IV чётким.
-Масштаб интерфейса в игре растягивает маленький интерфейс и размывает его.
-Crisp UI собирает интерфейс сразу нужного размера, а игра работает с масштабом 1.0.
-
-1. Закрой лаунчер Paradox и игру.
-
-2. Размер UI
-   Рекомендуемый: проверенные размеры. «1440p - x1.4» выглядит как масштаб 1.4 в игре.
-   Начальное значение подобрано под твой экран.
-   Свой: выбери экран, потом любой размер от 1.0 до 2.5 с шагом 0.05.
-   Он собирается так же, но не проверен, поэтому возможны мелкие смещения.
-
-3. Шрифт
-   Crisp - по умолчанию, чёткий и чуть тоньше оригинала.
-   Толщина как в HOI4 - как в игре.
-   Системный шрифт / Файл шрифта - любой шрифт с кириллицей и латиницей.
-   Превью показывает кнопку и текст из игры в реальном размере на твоём экране:
-   слева - игра со своим масштабом (мыльно), справа - с Crisp UI (чётко), снизу - лупа x3.
-
-4. Моды
-   Выбери плейсет лаунчера, в который играешь. Crisp UI добавится в него и загрузится после его модов.
-   «Увеличить и эти моды» делает чётким и интерфейс модов из плейсета.
-   Поменял моды в плейсете - нажми «Установить» ещё раз.
-
-5. Установка
-   Первый раз: 5-15 минут. Если поменялся только шрифт: около 3 минут.
-   Мод включается в выбранном плейсете, масштаб интерфейса в игре ставится на 1.0.
-   Запускай игру из лаунчера.
-
-Ironman и достижения работают: меняются только файлы графики и интерфейса.
-
-После обновления игры или мода это окно напишет об этом: нажми «Установить» ещё раз.
-Удалить: выключи «Crisp UI» в плейсете лаунчера.
-Папка мода: Документы/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<размер>
-""",
-    },
-}
+from i18n import STR, LANGS  # noqa: E402
 
 
 def config_path():
@@ -206,14 +80,15 @@ def save_config(cfg):
 
 
 def default_lang():
-    """Russian for Russian/Ukrainian/Belarusian Windows, otherwise English."""
+    """The system language when it is translated, otherwise English."""
     try:
         if os.name == 'nt':
             import ctypes
             prim = ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3ff
-            return 'ru' if prim in (0x19, 0x22, 0x23) else 'en'
+            return next((code for code, _, ids in LANGS if prim in ids), 'en')
         import locale
-        return 'ru' if (locale.getlocale()[0] or '').lower()[:2] in ('ru', 'uk', 'be') else 'en'
+        loc = (locale.getlocale()[0] or '').lower()[:2]
+        return 'ru' if loc == 'be' else loc if loc in STR else 'en'
     except Exception:
         return 'en'
 
@@ -267,18 +142,56 @@ def make_dpi_aware():
         pass
 
 
+class RoundButton(tk.Canvas):
+    """A flat button with round corners and a hover colour (tk has none)."""
+
+    def __init__(self, parent, text, command, bg, hover, off, fg='white', font=None, height=44, radius=10):
+        super().__init__(parent, height=height, bg=parent['bg'], highlightthickness=0, bd=0, cursor='hand2')
+        self.text, self.command, self.font, self.fg, self.radius = text, command, font, fg, radius
+        self.colors = dict(normal=bg, hover=hover, off=off)
+        self.enabled, self.inside = True, False
+        self.bind('<Configure>', lambda e: self.draw())
+        self.bind('<Enter>', lambda e: self.hover(True))
+        self.bind('<Leave>', lambda e: self.hover(False))
+        self.bind('<ButtonRelease-1>', lambda e: self.enabled and self.inside and self.command())
+
+    def hover(self, inside):
+        self.inside = inside
+        self.draw()
+
+    def enable(self, on):
+        self.enabled = on
+        self.configure(cursor='hand2' if on else 'arrow')
+        self.draw()
+
+    def draw(self):
+        w, h, r = self.winfo_width(), self.winfo_height(), self.radius
+        c = self.colors['off' if not self.enabled else 'hover' if self.inside else 'normal']
+        self.delete('all')
+        for x0, y0 in ((0, 0), (w - 2 * r, 0), (0, h - 2 * r), (w - 2 * r, h - 2 * r)):
+            self.create_oval(x0, y0, x0 + 2 * r, y0 + 2 * r, fill=c, outline=c)
+        self.create_rectangle(r, 0, w - r, h, fill=c, outline=c)
+        self.create_rectangle(0, r, w, h - r, fill=c, outline=c)
+        self.create_text(w // 2, h // 2, text=self.text, fill=self.fg if self.enabled else '#b7c4bb', font=self.font)
+
+
 class App(tk.Tk):
+    SIDE, DARK, BAR, CARD = '#1b2027', '#12161b', '#0e1216', '#181c20'  # CARD = background of the preview image
+    FIELD, LINE = '#262d37', '#323b47'
+    FG, MUT, ACC, ACC_ON, LINK, WARN = '#e6e8eb', '#8b95a1', '#2ea043', '#3fb950', '#6cb6ff', '#d29922'
+
     def __init__(self):
         super().__init__()
         import crisp, common
         self.crisp, self.common = crisp, common
         self.cfg = load_config()
-        self.lang = self.cfg.get('lang') or default_lang()
+        self.lang = self.cfg.get('lang') if self.cfg.get('lang') in STR else default_lang()
         self.title(TITLE)
         self.k = max(1.0, self.winfo_fpixels('1i') / 96.0)  # display scaling (125% -> 1.25)
         self.tk.call('tk', 'scaling', self.winfo_fpixels('1i') / 72.0)
-        self.geometry('%dx%d' % (820 * self.k, 780 * self.k))
-        self.minsize(int(700 * self.k), int(540 * self.k))
+        self.geometry('%dx%d' % (1080 * self.k, 640 * self.k))
+        self.minsize(int(960 * self.k), int(600 * self.k))
+        self.ff = 'Segoe UI' if os.name == 'nt' else 'TkDefaultFont'
         try:
             ico = os.path.join(HERE, 'icon.png')
             if os.path.exists(ico):
@@ -286,19 +199,27 @@ class App(tk.Tk):
                 self.iconphoto(True, self._icon)
         except Exception:
             pass
+        self.theme()
         self.q = queue.Queue()
         self.busy = self.installing = False
+        self.pv_cache = {}
         self.sysfonts = {}
         self.loglines = []
         self.preview_img = None
+        self.size_txt = ''
+        self.notice_txt = ''
+        self.log_open = False
         # state survives a language switch
         self.game = tk.StringVar(value=common.GAME or '')
-        sh = self.winfo_screenheight()
+        sw, sh = self.winfo_screenwidth(), self.winfo_screenheight()
         self.mode = tk.StringVar(value='preset')
+        self.custom_on = tk.BooleanVar(value=False)
         self.preset = tk.StringVar(value=crisp.preset_for(sh))
-        self.screen = tk.StringVar(value=min(crisp.SCREENS, key=lambda x: abs(x[1] - sh))[0])
+        self.scr_w = tk.StringVar(value=str(sw))
+        self.scr_h = tk.StringVar(value=str(sh))
         self.custom = tk.StringVar(value='%.2f' % crisp.recommended_scale(sh))
         self.font = tk.StringVar(value='crisp')
+        self.font_label = tk.StringVar()
         self.sysfont = tk.StringVar(value='')
         self.fontfile = tk.StringVar()
         self.playset_var = tk.StringVar()
@@ -315,6 +236,8 @@ class App(tk.Tk):
             self.after(300, self.preview)
         for v in (self.mode, self.preset, self.custom):
             v.trace_add('write', lambda *a: self.on_scale())
+        self.custom_on.trace_add('write', lambda *a: self.mode.set('custom' if self.custom_on.get() else 'preset'))
+        self.scr_h.trace_add('write', lambda *a: self.on_screen())
         self.use_playset.trace_add('write', lambda *a: self.update_size())
         self.font.trace_add('write', lambda *a: self.auto_preview())
         self.sysfont.trace_add('write', lambda *a: self.font.get() == 'system' and self.auto_preview())
@@ -322,104 +245,180 @@ class App(tk.Tk):
     def t(self, key):
         return STR[self.lang].get(key) or STR['en'][key]
 
+    def theme(self):
+        """Dark fields for the ttk widgets (the native Windows theme can't be recoloured)."""
+        st = ttk.Style(self)
+        st.theme_use('clam')
+        F, L, FG = self.FIELD, self.LINE, self.FG
+        for w in ('TCombobox', 'TEntry', 'TSpinbox'):
+            st.configure(w, fieldbackground=F, background=F, foreground=FG, bordercolor=L, lightcolor=F, darkcolor=F,
+                         arrowcolor=FG, insertcolor=FG, selectbackground=F, selectforeground=FG, padding=4, arrowsize=14)
+            st.map(w, fieldbackground=[('disabled', self.SIDE), ('readonly', F)],
+                   foreground=[('disabled', '#5d6772'), ('readonly', FG)],
+                   bordercolor=[('focus', self.LINK)], lightcolor=[('focus', F)],
+                   background=[('active', L), ('pressed', L)],
+                   selectbackground=[('readonly', F)], selectforeground=[('readonly', FG)])
+        st.configure('TProgressbar', troughcolor=F, background=self.ACC_ON, bordercolor=F, lightcolor=self.ACC_ON,
+                     darkcolor=self.ACC_ON, thickness=6)
+        for k, v in (('background', F), ('foreground', FG), ('selectBackground', self.ACC), ('selectForeground', 'white')):
+            self.option_add('*TCombobox*Listbox.' + k, v)
+        self.option_add('*TCombobox*Listbox.font', (self.ff, 10))
+
+    def px(self, n):
+        return int(n * self.k)
+
+    # ---------------- window
     def build_ui(self):
         import preview
         preview.LABELS = {'vanilla': self.t('pv_vanilla'), 'crisp': self.t('pv_crisp'), 'zoom': self.t('pv_zoom')}
-        menu = tk.Menu(self)
-        menu.add_command(label=self.t('help'), command=self.show_help)
-        lm = tk.Menu(menu, tearoff=0)
-        self.lang_var = tk.StringVar(value=self.lang)
-        lm.add_radiobutton(label='English', variable=self.lang_var, value='en', command=self.switch_lang)
-        lm.add_radiobutton(label='Русский', variable=self.lang_var, value='ru', command=self.switch_lang)
-        menu.add_cascade(label='Language / Язык', menu=lm)
-        self.config(menu=menu)
-        pad = dict(padx=10, pady=4)
-        w = int(16 if self.lang == 'ru' else 14)
-
-        f = self.frame = ttk.Frame(self)
+        preview.LABEL_TTF = None
+        if self.lang == 'zh':  # the bundled label font has no Chinese
+            fd = system_font_dirs()[0]
+            pair = [os.path.join(fd, n) for n in ('msyhbd.ttc', 'msyh.ttc')]
+            if all(os.path.exists(p) for p in pair):
+                preview.LABEL_TTF = pair
+            else:
+                preview.LABELS = {k2: STR['en']['pv_' + k2] for k2 in ('vanilla', 'crisp', 'zoom')}
+        px, ff = self.px, self.ff
+        SIDE, DARK, FG, MUT = self.SIDE, self.DARK, self.FG, self.MUT
+        f = self.frame = tk.Frame(self, bg=DARK)
         f.pack(fill='both', expand=True)
 
-        r = ttk.Frame(f); r.pack(fill='x', **pad)
-        ttk.Label(r, text=self.t('game_folder'), width=w).pack(side='left')
-        ttk.Entry(r, textvariable=self.game).pack(side='left', fill='x', expand=True)
-        ttk.Button(r, text=self.t('browse'), command=self.pick_game).pack(side='left', padx=4)
+        # ---- left: the three choices and the one button
+        s = tk.Frame(f, bg=SIDE, width=px(350))
+        s.pack(side='left', fill='y')
+        s.pack_propagate(False)
+        X = px(22)
+        tk.Label(s, text='Crisp UI', font=(ff, 18, 'bold'), bg=SIDE, fg=FG).pack(anchor='w', padx=X, pady=(px(18), 0))
+        tk.Label(s, text='Hearts of Iron IV', font=(ff, 10), bg=SIDE, fg=MUT).pack(anchor='w', padx=X)
+        tk.Frame(s, bg=self.LINE, height=1).pack(fill='x', padx=X, pady=(px(14), 0))
 
-        box = ttk.LabelFrame(f, text=self.t('ui_size').rstrip(':')); box.pack(fill='x', **pad)
-        r = ttk.Frame(box); r.pack(fill='x', padx=8, pady=(4, 2))
-        ttk.Radiobutton(r, text=self.t('m_preset'), variable=self.mode, value='preset', width=w).pack(side='left')
-        self.preset_box = ttk.Combobox(r, textvariable=self.preset, values=[p[0] for p in self.crisp.PRESETS],
-                                       state='readonly', width=18)
-        self.preset_box.pack(side='left')
-        r = ttk.Frame(box); r.pack(fill='x', padx=8, pady=(2, 6))
-        ttk.Radiobutton(r, text=self.t('m_custom'), variable=self.mode, value='custom', width=w).pack(side='left')
-        ttk.Label(r, text=self.t('screen')).pack(side='left')
-        self.screen_box = sb = ttk.Combobox(r, textvariable=self.screen, values=[x[0] for x in self.crisp.SCREENS],
-                          state='readonly', width=26)
-        sb.pack(side='left', padx=(4, 12))
-        sb.bind('<<ComboboxSelected>>', lambda e: self.on_screen())
-        ttk.Label(r, text=self.t('scale')).pack(side='left')
-        self.spin = ttk.Spinbox(r, textvariable=self.custom, values=self.crisp.SCALE_VALUES, state='readonly', width=6,
-                                wrap=False)
-        self.spin.pack(side='left', padx=(2, 10))
-        self.scale_note = ttk.Label(r, text='', foreground='#b06000')
-        self.scale_note.pack(side='left')
-        self.update_mode_state()
+        def section(key):
+            tk.Label(s, text=self.t(key).upper(), font=(ff, 8, 'bold'), bg=SIDE, fg=MUT).pack(
+                anchor='w', padx=X, pady=(px(16), px(5)))
 
-        box = ttk.LabelFrame(f, text=self.t('font')); box.pack(fill='x', **pad)
-        ttk.Radiobutton(box, text=self.t('f_crisp'), variable=self.font, value='crisp').pack(anchor='w', padx=8)
-        ttk.Radiobutton(box, text=self.t('f_hoi4'), variable=self.font, value='hoi4').pack(anchor='w', padx=8)
-        r = ttk.Frame(box); r.pack(fill='x', padx=8)
-        ttk.Radiobutton(r, text=self.t('f_system'), variable=self.font, value='system').pack(side='left')
-        self.sysbox = ttk.Combobox(r, textvariable=self.sysfont, state='readonly', width=40,
-                                   values=list(self.sysfonts))
-        self.sysbox.pack(side='left', padx=4)
-        self.sysbox.bind('<<ComboboxSelected>>', lambda e: self.font.set('system'))
+        def check(parent, key, var):
+            c = tk.Checkbutton(parent, text=self.t(key), variable=var, font=(ff, 9), bg=SIDE, fg=FG,
+                               activebackground=SIDE, activeforeground=FG, selectcolor=self.FIELD, bd=0,
+                               highlightthickness=0, cursor='hand2')
+            return c
+
+        section('size')
+        self.preset_box = ttk.Combobox(s, textvariable=self.preset, values=[p[0] for p in self.crisp.PRESETS],
+                                       state='readonly', font=(ff, 10))
+        self.preset_box.pack(fill='x', padx=X)
+        check(s, 'custom', self.custom_on).pack(anchor='w', padx=X - 3, pady=(px(4), 0))
+        self.custom_holder = tk.Frame(s, bg=SIDE)  # keeps the place of the custom rows in the column
+        self.custom_holder.pack(fill='x', padx=X)
+        c = self.custom_box = tk.Frame(self.custom_holder, bg=SIDE)
+        digits = (self.register(lambda v: v == '' or (v.isdigit() and len(v) <= 5)), '%P')
+        r = tk.Frame(c, bg=SIDE); r.pack(fill='x', pady=(px(4), 0))
+        tk.Label(r, text=self.t('screen'), font=(ff, 9), bg=SIDE, fg=FG).pack(side='left')
+        ttk.Entry(r, textvariable=self.scr_h, width=6, justify='center', validate='key',
+                  validatecommand=digits, font=(ff, 10)).pack(side='right')
+        tk.Label(r, text='×', font=(ff, 10), bg=SIDE, fg=MUT).pack(side='right', padx=px(4))
+        ttk.Entry(r, textvariable=self.scr_w, width=6, justify='center', validate='key',
+                  validatecommand=digits, font=(ff, 10)).pack(side='right')
+        r = tk.Frame(c, bg=SIDE); r.pack(fill='x', pady=(px(6), 0))
+        tk.Label(r, text=self.t('scale'), font=(ff, 9), bg=SIDE, fg=FG).pack(side='left')
+        self.spin = ttk.Spinbox(r, textvariable=self.custom, values=self.crisp.SCALE_VALUES, state='readonly',
+                                width=6, wrap=False, justify='center', font=(ff, 10))
+        self.spin.pack(side='right')
+        tk.Label(r, text='x', font=(ff, 10), bg=SIDE, fg=MUT).pack(side='right', padx=px(4))
+        self.scale_note = tk.Label(c, text='', font=(ff, 8), bg=SIDE, fg=self.WARN, wraplength=px(300), justify='left')
+        self.scale_note.pack(anchor='w', pady=(px(3), 0))
+
+        section('font')
+        self.font_keys = ['crisp', 'hoi4', 'system', 'file']
+        labels = [self.t('f_' + k2) for k2 in self.font_keys]
+        self.font_label.set(labels[self.font_keys.index(self.font.get())])
+        self.font_box = ttk.Combobox(s, textvariable=self.font_label, values=labels, state='readonly', font=(ff, 10))
+        self.font_box.pack(fill='x', padx=X)
+        self.font_box.bind('<<ComboboxSelected>>', lambda e: self.on_font())
+        self.font_holder = tk.Frame(s, bg=SIDE)
+        self.font_holder.pack(fill='x', padx=X)
+        self.sysbox = ttk.Combobox(self.font_holder, textvariable=self.sysfont, state='readonly',
+                                   values=list(self.sysfonts), font=(ff, 10))
         if not self.sysfonts:
             self.sysfont.set(self.t('loading'))
-        r = ttk.Frame(box); r.pack(fill='x', padx=8, pady=(0, 6))
-        ttk.Radiobutton(r, text=self.t('f_file'), variable=self.font, value='file').pack(side='left')
-        ttk.Entry(r, textvariable=self.fontfile).pack(side='left', fill='x', expand=True, padx=4)
-        ttk.Button(r, text=self.t('browse'), command=self.pick_font).pack(side='left')
+        self.file_lbl = tk.Label(self.font_holder, text='', font=(ff, 9), bg=SIDE, fg=self.LINK, cursor='hand2',
+                                 anchor='w')
+        self.file_lbl.bind('<Button-1>', lambda e: self.pick_font())
 
-        box = ttk.LabelFrame(f, text=self.t('playset')); box.pack(fill='x', **pad)
-        r = ttk.Frame(box); r.pack(fill='x', padx=8, pady=(4, 0))
-        self.playset_box = ttk.Combobox(r, textvariable=self.playset_var, state='readonly', width=46)
-        self.playset_box.pack(side='left')
+        section('playset')
+        self.playset_box = ttk.Combobox(s, textvariable=self.playset_var, state='readonly', font=(ff, 10))
+        self.playset_box.pack(fill='x', padx=X)
         self.playset_box.bind('<<ComboboxSelected>>', lambda e: self.show_playset())
-        ttk.Checkbutton(r, text=self.t('scale_mods'), variable=self.use_playset).pack(side='left', padx=10)
-        self.playset_lbl = ttk.Label(box, text='', foreground='#666', wraplength=int(760 * self.k))
-        self.playset_lbl.pack(anchor='w', padx=8, pady=(2, 6))
+        check(s, 'scale_mods', self.use_playset).pack(anchor='w', padx=X - 3, pady=(px(4), 0))
+        self.playset_lbl = tk.Label(s, text='', font=(ff, 8), bg=SIDE, fg=MUT, wraplength=px(306), justify='left')
+        self.playset_lbl.pack(anchor='w', padx=X)
 
-        r = ttk.Frame(f); r.pack(fill='x', **pad)
-        self.b_prev = ttk.Button(r, text=self.t('preview'), command=self.preview)
-        self.b_prev.pack(side='left')
-        self.b_inst = ttk.Button(r, text=self.t('install'), command=self.install)
-        self.b_inst.pack(side='left', padx=8)
-        self.size_lbl = ttk.Label(r, text='', foreground='#666')
-        self.size_lbl.pack(side='left', padx=6)
-        self.status = ttk.Label(r, text='')
-        self.status.pack(side='left', padx=10)
-        r = ttk.Frame(f); r.pack(fill='x', **pad)
-        self.pbar = ttk.Progressbar(r, maximum=1000)
-        self.pbar.pack(side='left', fill='x', expand=True)
-        self.eta = ttk.Label(r, text='', width=24)
-        self.eta.pack(side='left', padx=8)
+        bot = tk.Frame(s, bg=SIDE)
+        bot.pack(side='bottom', fill='x', padx=X, pady=px(14))
+        self.notice = tk.Label(bot, text='', font=(ff, 9), bg=SIDE, fg=self.WARN, wraplength=px(306), justify='left')
+        self.b_inst = RoundButton(bot, self.t('install'), self.install, self.ACC, self.ACC_ON, '#2f4a37',
+                                  font=(ff, 12, 'bold'), height=px(46), radius=px(9))
+        self.b_inst.pack(fill='x')
+        self.pbar = ttk.Progressbar(bot, maximum=1000)
+        self.info = tk.Label(bot, text='', font=(ff, 9), bg=SIDE, fg=MUT)
+        self.info.pack(pady=(px(6), 0))
+        tk.Label(bot, text=self.t('safe'), font=(ff, 9), bg=SIDE, fg=MUT).pack()
+        links = tk.Frame(bot, bg=SIDE)
+        links.pack(pady=(px(10), 0))
 
-        self.canvas = tk.Label(f, background='#20262c', height=8)
-        self.canvas.pack(fill='x', **pad)
-        self.log = tk.Text(f, height=10, wrap='word', state='disabled', background='#f6f6f6')
-        self.log.pack(fill='both', expand=True, **pad)
+        def link(text, cmd):
+            if links.winfo_children():
+                tk.Label(links, text='·', font=(ff, 9), bg=SIDE, fg=MUT).pack(side='left', padx=px(5))
+            l = tk.Label(links, text=text, font=(ff, 9), bg=SIDE, fg=self.LINK, cursor='hand2')
+            l.pack(side='left')
+            l.bind('<Button-1>', cmd)
+
+        link(self.t('help'), lambda e: self.show_help())
+        link(dict((c2, n) for c2, n, _ in LANGS)[self.lang] + ' ▾', self.lang_menu)
+        link(self.t('game_folder'), lambda e: self.pick_game())
+        self.lang_var = tk.StringVar(value=self.lang)
+
+        # ---- right: what you get
+        r = tk.Frame(f, bg=DARK)
+        r.pack(side='left', fill='both', expand=True)
+        bar = tk.Frame(r, bg=self.BAR)
+        bar.pack(side='bottom', fill='x')
+        self.status = tk.Label(bar, text='', font=(ff, 9), bg=self.BAR, fg=MUT, anchor='w', pady=px(7))
+        self.status.pack(side='left', padx=px(12))
+        self.log_btn = tk.Label(bar, text='', font=(ff, 9), bg=self.BAR, fg=MUT, cursor='hand2')
+        self.log_btn.pack(side='right', padx=px(12))
+        self.log_btn.bind('<Button-1>', lambda e: self.toggle_log())
+        self.log = tk.Text(r, height=9, wrap='word', state='disabled', background=self.BAR, foreground='#aab4bf',
+                           bd=0, padx=px(10), pady=px(6), font=(ff, 9))
+        tk.Label(r, text=self.t('pv_title'), font=(ff, 12, 'bold'), bg=DARK, fg=FG).pack(
+            anchor='w', padx=px(22), pady=(px(20), px(10)))
+        card = tk.Frame(r, bg=self.CARD, highlightbackground=self.LINE, highlightthickness=1)
+        card.pack(anchor='nw', padx=px(22))
+        self.canvas = tk.Label(card, background=self.CARD, bd=0, fg=MUT, font=(ff, 10), text=self.t('rendering'),
+                               width=60, height=12)
+        self.canvas.pack(padx=px(6), pady=px(6))
+        if self.preview_img:
+            self.canvas.configure(image=self.preview_img, width=0, height=0)
         if self.loglines:
             self.log.configure(state='normal')
             self.log.insert('end', '\n'.join(self.loglines) + '\n')
             self.log.see('end')
             self.log.configure(state='disabled')
-        if self.busy:
-            for b in (self.b_prev, self.b_inst):
-                b.state(['disabled'])
-
+            self.status.configure(text=self.loglines[-1][:90])
+        self.show_log()
+        self.set_busy(self.busy)
+        self.update_mode_state()
+        self.update_font_rows()
         self.refresh_playset()
         self.update_scale_note()
+        self.show_info()
+        self.show_notice()
+
+    def lang_menu(self, e):
+        m = tk.Menu(self, tearoff=0)
+        for code, name, _ in LANGS:
+            m.add_radiobutton(label=name, variable=self.lang_var, value=code, command=self.switch_lang)
+        m.tk_popup(e.x_root, e.y_root)
 
     def switch_lang(self):
         if self.lang_var.get() == self.lang:
@@ -435,10 +434,36 @@ class App(tk.Tk):
     def show_help(self):
         w = tk.Toplevel(self)
         w.title(self.t('help'))
-        t = tk.Text(w, wrap='word', width=100, height=36, padx=10, pady=10)
+        w.configure(bg=self.SIDE)
+        t = tk.Text(w, wrap='word', width=100, height=24, padx=18, pady=14, font=(self.ff, 10), bd=0,
+                    bg=self.SIDE, fg=self.FG, spacing1=2)
         t.insert('1.0', self.t('help_text'))
         t.configure(state='disabled')
         t.pack(fill='both', expand=True)
+
+    def toggle_log(self):
+        self.log_open = not self.log_open
+        self.show_log()
+
+    def show_log(self):
+        self.log_btn.configure(text=self.t('log') + (' ▾' if self.log_open else ' ▴'))
+        if self.log_open:
+            self.log.pack(side='bottom', fill='x')
+            self.log.see('end')
+        else:
+            self.log.pack_forget()
+
+    def set_busy(self, busy):
+        self.b_inst.enable(not busy)
+
+    def show_info(self):
+        """Under the button: disk space and time, or the progress bar while installing."""
+        if self.installing:
+            self.pbar.pack(fill='x', pady=(self.px(8), 0), before=self.info)
+        else:
+            self.pbar.pack_forget()
+            self.pbar['value'] = 0
+            self.info.configure(text='  ·  '.join(x for x in (self.size_txt, self.t('time')) if x))
 
     # ---------------- helpers
     def say(self, msg):
@@ -450,20 +475,20 @@ class App(tk.Tk):
                 kind, val = self.q.get_nowait()
                 if kind == 'log':
                     m = re.match(r'\[(\d)/5\]', val)
-                    if m:  # build stage: translated, and shown next to the buttons
+                    if m:  # build stage: translated
                         val = '[%s/5] %s' % (m.group(1), self.t('stages')[int(m.group(1)) - 1])
                         self.status.configure(text=val)
                     elif not self.installing:  # during a build only the stage is shown there
-                        self.status.configure(text=val[:60])
+                        self.status.configure(text=val.split('\n')[0][:90])
                     self.loglines.append(val)
                     self.log.configure(state='normal')
                     self.log.insert('end', val + '\n')
                     self.log.see('end')
                     self.log.configure(state='disabled')
                 elif kind == 'img':
-                    self.preview_img = val
-                    self.canvas.configure(image=val, height=val.height())
-                    self.canvas.image = val
+                    from PIL import ImageTk
+                    self.preview_img = ImageTk.PhotoImage(val)  # Tk objects only in the main thread
+                    self.canvas.configure(image=self.preview_img, width=0, height=0)
                 elif kind == 'fonts':
                     self.sysfonts = val
                     self.sysbox.configure(values=list(val))
@@ -474,15 +499,19 @@ class App(tk.Tk):
                     el = time.time() - start
                     if frac > 0.03:
                         left = el / frac - el
-                        self.eta.configure(text=self.t('left') % (frac * 100, left // 60 + 1))
+                        self.info.configure(text=self.t('left') % (frac * 100, left // 60 + 1))
                     else:
-                        self.eta.configure(text='%d%%' % (frac * 100))
+                        self.info.configure(text='%d%%' % (frac * 100))
                 elif kind == 'size':
-                    self.size_lbl.configure(text=val)
+                    self.size_txt = val
+                    if not self.installing:
+                        self.show_info()
                 elif kind == 'done':
-                    self.busy = self.installing = False
-                    for b in (self.b_prev, self.b_inst):
-                        b.state(['!disabled'])
+                    was_install, self.busy, self.installing = self.installing, False, False
+                    self.set_busy(False)
+                    self.show_info()
+                    if was_install:
+                        self.check_outdated()
                     if val:
                         messagebox.showinfo('Crisp UI', val)
         except queue.Empty:
@@ -492,24 +521,52 @@ class App(tk.Tk):
     def pick_game(self):
         d = filedialog.askdirectory(title=self.t('game_dialog'))
         if d:
+            old = self.game.get()
             self.game.set(d)
-            self.apply_game()
+            if self.apply_game():
+                self.say(self.t('game') % d)
+                self.auto_preview()
+            else:
+                self.game.set(old)
 
     def apply_game(self):
         g = self.game.get().strip()
         if not self.common.is_game(g):
-            messagebox.showerror('Crisp UI', self.t('not_game'))
+            messagebox.showerror('Crisp UI', self.t('not_game') if g else self.t('game_missing'))
             return False
         os.environ['HOI4_GAME'] = g
         self.common.GAME = g
         self.common._INDEX = None
         return True
 
+    def on_font(self):
+        key = self.font_keys[self.font_box.current()]
+        if key == 'file' and not self.pick_font():
+            key = self.font.get() if self.font.get() != 'file' or self.fontfile.get() else 'crisp'
+        self.font.set(key)
+        self.font_label.set(self.t('f_' + key))
+        self.update_font_rows()
+
     def pick_font(self):
         p = filedialog.askopenfilenames(title=self.t('font_dialog'), filetypes=[('Fonts', '*.ttf *.otf')])
         if p:
             self.fontfile.set(';'.join(p))
             self.font.set('file')
+            self.update_font_rows()
+        return bool(p)
+
+    def update_font_rows(self):
+        """The second row under the font list: the system font list or the chosen file."""
+        self.sysbox.pack_forget()
+        self.file_lbl.pack_forget()
+        mode = self.font.get()
+        if mode == 'system':
+            self.sysbox.pack(fill='x', pady=(self.px(6), 0))
+        elif mode == 'file':
+            self.file_lbl.configure(text=', '.join(os.path.basename(p) for p in self.fontfile.get().split(';') if p))
+            self.file_lbl.pack(fill='x', pady=(self.px(4), 0))
+        else:  # an empty frame keeps its old height until something is packed and removed again
+            self.font_holder.configure(height=1)
 
     def load_fonts(self):
         try:
@@ -548,7 +605,7 @@ class App(tk.Tk):
         other = [n for n, d in mods if not self.crisp.mod_has_ui(d)]
         txt = ', '.join(n for n, d in ui) if ui else self.t('no_ui_mods')
         if other:
-            txt += '   ' + self.t('ignored') % ', '.join(other)
+            txt += '\n' + self.t('ignored') % ', '.join(other)
         self.playset_lbl.configure(text=txt)
         self.playset = ui
         self.update_size()
@@ -562,10 +619,19 @@ class App(tk.Tk):
         if F is None:
             return
         r = self.crisp.outdated_info(os.path.join(self.common.mod_root(), self.crisp.mod_name(F, tag)))
-        if r and r[0] == 'game':
-            self.say(self.t('out_game') % r[1:])
-        elif r:
-            self.say(self.t('out_mods') % r[1])
+        txt = '' if not r else self.t('out_game') % r[1:] if r[0] == 'game' else self.t('out_mods') % r[1]
+        if txt and txt != self.notice_txt:
+            self.say(txt)
+        self.notice_txt = txt
+        self.show_notice()
+
+    def show_notice(self):
+        """Above the button: the game or a mod was updated, the build has to be redone."""
+        self.notice.configure(text=self.notice_txt)
+        if self.notice_txt:
+            self.notice.pack(anchor='w', pady=(0, self.px(8)), before=self.b_inst)
+        else:
+            self.notice.pack_forget()
 
     def update_size(self):
         mods = [d for n, d in self.playset] if self.use_playset.get() else []
@@ -578,21 +644,26 @@ class App(tk.Tk):
         threading.Thread(target=work, daemon=True).start()
 
     def scale(self):
-        """Chosen factor: a tested preset or the custom size (both come from fixed lists, nothing to parse)."""
+        """Chosen factor: a tested preset or the custom size (both come from fixed lists)."""
         if self.mode.get() == 'custom':
             return float(self.custom.get())
         return dict(self.crisp.PRESETS)[self.preset.get()]
 
     def on_screen(self):
-        h = dict(self.crisp.SCREENS)[self.screen.get()]
-        self.custom.set('%.2f' % self.crisp.recommended_scale(h))
+        """A typed screen height suggests the size; anything that is not a sensible height is ignored."""
+        h = self.scr_h.get()
+        if h.isdigit() and 480 <= int(h) <= 20000:
+            self.custom.set('%.2f' % self.crisp.recommended_scale(int(h)))
 
     def update_mode_state(self):
-        """Only the controls of the chosen mode can be changed."""
+        """Custom size on: its rows appear and the preset list is greyed out."""
         custom = self.mode.get() == 'custom'
         self.preset_box.configure(state='disabled' if custom else 'readonly')
-        self.screen_box.configure(state='readonly' if custom else 'disabled')
-        self.spin.configure(state='readonly' if custom else 'disabled')
+        if custom:
+            self.custom_box.pack(fill='x')
+        else:
+            self.custom_box.pack_forget()
+            self.custom_holder.configure(height=1)
 
     def on_scale(self):
         self.update_mode_state()
@@ -604,9 +675,6 @@ class App(tk.Tk):
     def update_scale_note(self):
         custom = self.mode.get() == 'custom' and not self.crisp.is_preset(self.scale())
         self.scale_note.configure(text=self.t('custom_note') if custom else '')
-
-    def scale_or_warn(self, quiet=False):
-        return self.scale()
 
     def font_choice(self):
         m = self.font.get()
@@ -626,8 +694,7 @@ class App(tk.Tk):
         if self.busy:
             return
         self.busy = True
-        for b in (self.b_prev, self.b_inst):
-            b.state(['disabled'])
+        self.set_busy(True)
 
         def wrap():
             msg = None
@@ -646,28 +713,37 @@ class App(tk.Tk):
             self.after_cancel(self._pv)
         self._pv = self.after(400, lambda: (not self.busy) and self.preview(quiet=True))
 
-    def preview(self, quiet=False):
-        if not self.apply_game():
+    def preview(self, quiet=True):
+        if not self.common.is_game(self.game.get().strip()):
             return
+        self.apply_game()
         try:
             mode, files = self.font_choice()
         except ValueError as ex:
             if not quiet:
                 messagebox.showwarning('Crisp UI', str(ex))
             return
-        F = self.scale_or_warn(quiet)
-        if F is None:
+        F = self.scale()
+
+        key = (F, mode, tuple(files or ()), self.lang, self.common.GAME)
+        if key in self.pv_cache:  # already drawn in this session
+            self.q.put(('img', self.pv_cache[key]))
             return
 
         def work():
             import fontgen, preview
-            from PIL import ImageTk
             self.say(self.t('rendering'))
             fontgen.configure(mode, files)
+            fontgen.FIT_CACHE_FILE = os.path.join(os.path.dirname(config_path()), 'fit_cache.json')
             tmp = tempfile.mkdtemp(prefix='crispui_')
-            fontgen.run(F, tmp, only=preview.FONTS, log=lambda m: None)
-            img = preview.make(self.common, tmp, F, width=int(780 * self.k))
-            self.q.put(('img', ImageTk.PhotoImage(img)))
+            try:
+                fontgen.run(F, tmp, only=preview.FONTS, log=lambda m: None)
+                img = preview.make(self.common, tmp, F, width=int(690 * self.k))
+            finally:
+                import shutil
+                shutil.rmtree(tmp, ignore_errors=True)
+            self.pv_cache[key] = img
+            self.q.put(('img', img))
             self.say(self.t('prev_ready'))
         self.run_bg(work)
 
@@ -682,16 +758,18 @@ class App(tk.Tk):
         if self.crisp.launcher_running():
             if not messagebox.askokcancel('Crisp UI', self.t('close_launcher')):
                 return
-        F = self.scale_or_warn()
-        if F is None:
-            return
+        F = self.scale()
         mods = [d for n, d in self.playset] if self.use_playset.get() else []
         tag = self.playset_name if mods else ''  # each modded playset gets its own build
         out = os.path.join(self.common.mod_root(), self.crisp.mod_name(F, tag))
         fonts_only = self.crisp.same_build(out, F, mods)  # only the font changed -> 3 min instead of 10
         current = self.crisp.is_current(out, F, mods, mode, files)  # nothing changed -> just enable it
 
+        if self.busy:
+            return
         self.installing = True
+        self.show_info()
+        self.info.configure(text='0%')
 
         def work():
             start = time.time()
@@ -704,31 +782,40 @@ class App(tk.Tk):
 
 def selftest(out_png):
     """Headless check of the frozen build: render fonts + preview without a window."""
-    import crisp, common, fontgen, preview
+    import crisp, common, fontgen, preview, i18n
+    i18n.check()
     fontgen.configure('crisp')
     tmp = tempfile.mkdtemp(prefix='crispui_')
     fontgen.run(1.4, tmp, only=preview.FONTS, log=lambda m: None)
     img = preview.make(common, tmp, 1.4)
-    # the window itself: both languages, both size modes (a crash here must fail the self-test)
+    # the window itself: every language, both size modes (a crash here must fail the self-test)
     saved = load_config()
     try:
         app = App()
-        for lang in ('en', 'ru'):
+        for lang, _, _ in LANGS:
             app.lang_var.set(lang)
             app.switch_lang()
-            app.mode.set('custom')
-            app.screen.set(crisp.SCREENS[1][0])
-            app.on_screen()
-            assert app.scale() == crisp.recommended_scale(crisp.SCREENS[1][1])
-            app.mode.set('preset')
+            app.custom_on.set(True)
+            for typed in ('', '7', '1440'):  # typing a resolution passes through nonsense
+                app.scr_h.set(typed)
+            assert app.scale() == crisp.recommended_scale(1440)
+            app.scr_h.set('2160')
+            assert app.scale() == crisp.recommended_scale(2160)
+            app.custom_on.set(False)
             assert crisp.is_preset(app.scale())
+            for i in (2, 0):
+                app.font_box.current(i)
+                app.on_font()
+            app.toggle_log()
             app.update()
+        preview.make(common, tmp, 1.4)  # with the labels of the last language
         app.destroy()
     finally:
         save_config(saved)  # don't change the user's language choice
     img.save(out_png)  # written only when everything above worked
     name, mods = crisp.active_playset()
-    print('ok game=%s playset=%s mods=%d fonts=%d' % (common.GAME, name, len(mods), len(scan_system_fonts())))
+    print('ok game=%s playset=%s mods=%d fonts=%d langs=%d' % (common.GAME, name, len(mods), len(scan_system_fonts()),
+                                                              len(LANGS)))
 
 
 def main():

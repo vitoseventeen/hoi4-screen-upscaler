@@ -322,6 +322,33 @@ def pack(glyphs, width):
     return atlas, pos
 
 
+FIT_CACHE_FILE = None  # the app points this at a file so the next start is fast as well
+_FIT_CACHE = None
+
+
+def cached_fit(ab, atlas, common, chars, candidates):
+    """fit() takes seconds per font and depends only on the original font and the candidate TTFs."""
+    global _FIT_CACHE
+    if _FIT_CACHE is None:
+        try:
+            _FIT_CACHE = json.load(open(FIT_CACHE_FILE, encoding='utf-8')) if FIT_CACHE_FILE else {}
+        except Exception:
+            _FIT_CACHE = {}
+    st = os.stat(ab)
+    key = json.dumps([os.path.normcase(ab), st.st_size, int(st.st_mtime), list(candidates)])
+    if key not in _FIT_CACHE:
+        style = fit(atlas, common, chars, candidates)
+        _FIT_CACHE[key] = json.loads(json.dumps(style, default=lambda o: o.item() if hasattr(o, 'item') else str(o)))
+        if FIT_CACHE_FILE:
+            try:
+                os.makedirs(os.path.dirname(FIT_CACHE_FILE), exist_ok=True)
+                json.dump(_FIT_CACHE, open(FIT_CACHE_FILE, 'w', encoding='utf-8'))
+            except Exception:
+                pass
+    style = _FIT_CACHE[key]
+    return json.loads(json.dumps(style)) if style else None  # callers change the dict
+
+
 def process(rel, ab, F, mod, report):
     name = os.path.splitext(os.path.basename(rel))[0]
     stem = ab[:-4]
@@ -335,7 +362,7 @@ def process(rel, ab, F, mod, report):
     face = (re.search(r'face="([^"]*)"', info or '') or [None, ''])[1].lower()
     style = None
     if face in FACES and len(rel.replace(chr(92), '/').split('/')) == 3:  # CJK subfolder fonts: upscale only
-        style = fit(atlas, common, chars, FACES[face])
+        style = cached_fit(ab, atlas, common, chars, FACES[face])
     min_score = 0.25 if _custom else (0.45 if os.environ.get('CRISP_FREE_FONTS') == '1' or style and '/ttf/' in style['path'].replace(os.sep, '/') and 'Ubuntu' not in style['path'] else 0.55)
     use_ttf = style is not None and style['score'] > min_score  # substitute fonts look a bit different -> lower bar
     if use_ttf and WEIGHT_SHIFT:

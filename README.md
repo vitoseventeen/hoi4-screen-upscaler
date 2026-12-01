@@ -10,14 +10,16 @@ Ironman and achievements work: only `gfx/` and `interface/` files are changed.
 1. Download `CrispUI.exe` from Releases.
 2. Close the Paradox launcher and the game.
 3. Run `CrispUI.exe`, choose **UI size**, **Font** and **Playset**, press **Install** (5-15 min the first time).
-   UI size: **Recommended** = tested sizes for 1080p / 1440p / 4K; **Custom** = choose your screen
-   (1080p, 1200p, 1440p, ultrawide, 1600p, 4K, 5K) and any size from 1.0 to 2.5 in steps of 0.05 (not tested,
-   small misalignments are possible).
-   The window is in English or Russian (menu **Language / Язык**).
+   Interface size: the list holds the tested sizes for 1080p / 1440p / 4K and the one for your screen is
+   already chosen. **Custom size**: type your screen resolution and pick any size from 1.0 to 2.5 in steps
+   of 0.05 (not tested, small misalignments are possible).
+   The window is available in English, Russian, Ukrainian, Czech, Polish, German, French, Spanish,
+   Portuguese (Brazil), Turkish and Simplified Chinese (link at the bottom left; it starts in your system language).
 4. Start the game from the launcher. Crisp UI is enabled in the chosen playset and the in-game UI scale is set to 1.0.
 
 The window shows a preview at real size: left the game with its own UI scale (blurry), right Crisp UI,
 below a 3x magnifier. It also shows progress with time left and the disk space the build needs.
+When the game or a mod of the playset was updated, a note above the **Install** button says so: press it again.
 Only one copy of the program can run at a time.
 
 Pressing Install again is cheap: if nothing changed, the existing build is just enabled (seconds);
@@ -71,7 +73,7 @@ If the game is not found automatically, set `HOI4_GAME` to the game folder.
 
 Build the exe: `pip install pyinstaller`, then from `tools/`:
 ```
-pyinstaller --clean --onefile --windowed --name CrispUI --icon icon.ico --add-data "ttf;ttf" --add-data "icon.png;." --hidden-import scipy.ndimage crisp_ui_app.py
+python -m PyInstaller --clean --onefile --windowed --name CrispUI --icon icon.ico --add-data "ttf;ttf" --add-data "icon.png;." --hidden-import scipy.ndimage crisp_ui_app.py
 ```
 
 ## After a game or mod update
