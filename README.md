@@ -11,7 +11,7 @@ Ironman and achievements work: only `gfx/` and `interface/` files are changed.
 2. Close the Paradox launcher and the game.
 3. Run `CrispUI.exe`, choose **UI size**, **Font** and **Playset**, press **Install** (5-15 min the first time).
    Interface size: the list holds the tested sizes for 1080p / 1440p / 4K and the one for your screen is
-   already chosen. **Custom size**: type your screen resolution and pick any size from 1.0 to 2.5 in steps
+   already chosen. **Custom size**: choose your screen from the list or type its resolution, then pick any size from 1.0 to 2.5 in steps
    of 0.05 (not tested, small misalignments are possible).
    The window is available in English, Russian, Ukrainian, Czech, Polish, German, French, Spanish,
    Portuguese (Brazil), Turkish and Simplified Chinese (link at the bottom left; it starts in your system language).

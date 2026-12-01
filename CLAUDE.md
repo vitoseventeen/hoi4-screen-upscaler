@@ -21,7 +21,7 @@ Game version at build time: 1.19.5 (Operation Postern). Language tested: Russian
 - `tools/crisp_ui_app.py` - Tk GUI (also the exe): dark two-column window, left size / font / playset and one
   Install button, right the preview. Per-monitor DPI aware, single instance (named mutex), language choice in
   `%APPDATA%/CrispUI/config.json`. Size: preset list, or "Custom size" = typed screen resolution (digits only,
-  the height suggests the size) + read-only spinbox. Tk objects (PhotoImage) are only created in `pump()` on the
+  or a screen from the `SCREENS` list; the height suggests the size) + read-only spinbox. Tk objects (PhotoImage) are only created in `pump()` on the
   main thread - doing it in a worker gave "main thread is not in main loop".
   The preview caches font fits in `%APPDATA%/CrispUI/fit_cache.json` (`fontgen.cached_fit`, 11 s -> under 1 s).
   Hidden flags: `--selftest out.png` (opens the window in every language), `--install SCALE [--playset NAME]`.
