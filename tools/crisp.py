@@ -14,7 +14,12 @@ if HERE not in sys.path:
 
 import common  # noqa: E402
 
-SUPPORTED_VERSION = '1.19.*'
+
+
+def supported_version():
+    """'1.20.*' for game 1.20.x - the launcher marks mods with an older major.minor as outdated."""
+    v = game_version().split('.')
+    return '%s.%s.*' % (v[0], v[1]) if len(v) >= 2 and v[0].isdigit() else '1.*'
 PRESETS = [  # label, factor - tested sizes
     ('1080p  -  x1.0', 1.0),
     ('1440p  -  x1.25', 1.25),
@@ -158,7 +163,7 @@ def install_into_launcher(scale, mod_dir, log=print, playset_id=None, tag=''):
                 c.execute('''insert into mods (id, gameRegistryId, displayName, version, tags, requiredVersion, dirPath,
                              status, source, createdDate, isMetadataApplied, metadataStatus, keepLatest)
                              values (?, ?, ?, '1.2', '["Graphics","Fixes"]', ?, ?, 'ready_to_play', 'local', ?, 0, 'not_applied', 1)''',
-                          (mid, reg, display_name(scale, tag), SUPPORTED_VERSION, mod_dir, now))
+                          (mid, reg, display_name(scale, tag), supported_version(), mod_dir, now))
             ps = (c.execute('select id, name, isActive from playsets where id = ?', (playset_id,)).fetchone() if playset_id
                   else c.execute('select id, name, isActive from playsets where isActive = 1').fetchone())
             active = bool(ps and ps[2])
@@ -229,7 +234,7 @@ def write_descriptor(scale, mod_dir, tag='', mods=()):
     deps = [n for n in (descriptor_name(d) for d in mods) if n]
     dep_txt = ('dependencies={\n%s}\n' % ''.join('\t"%s"\n' % n for n in deps)) if deps else ''
     desc = ('version="1.2"\ntags={\n\t"Graphics"\n\t"Fixes"\n}\nname="%s"\n%ssupported_version="%s"\n'
-            % (display_name(scale, tag), dep_txt, SUPPORTED_VERSION))
+            % (display_name(scale, tag), dep_txt, supported_version()))
     open(os.path.join(mod_dir, 'descriptor.mod'), 'w', encoding='utf-8').write(desc)
     outer = os.path.join(os.path.dirname(mod_dir), os.path.basename(mod_dir) + '.mod')
     if os.path.normcase(os.path.dirname(mod_dir)) == os.path.normcase(common.mod_root()):

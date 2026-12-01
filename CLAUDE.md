@@ -57,8 +57,16 @@ Mod naming: `crisp_ui_<scale>` for vanilla, `crisp_ui_<scale>_<playset>` when pl
   at x1.4. Dropping frames does NOT work (the engine shows a frame by index -> empty window). `fix_oversize.py`
   keeps all frames, shrinks the strip to fit and multiplies/adds `scale` on the elements using the sprite.
   Parse .gfx with comments blanked: vanilla has commented-out duplicates of sprites.
-- `continuous_focus_position` (common/national_focus, pixels) is not scaled and can't be (checksum).
-  `moveable = yes` on `continuous_focus_window` was tried: it jumps once to a random place and sticks - don't.
+- `continuous_focus_position` (common/national_focus, pixels) is not scaled and can't be (checksum), so the panel
+  landed on focuses. Fix (`scale_gui.shift_continuous_focus`): the content of `continuous_focus_window` is moved
+  down inside the window by (F-1) * the largest y of all loaded trees; the window gets taller by the same amount,
+  its background and drag_scroll live in an inner `continuous_focus_bg` window. Checked in game at x1.4 (Sweden).
+  Tried and rejected: `moveable = yes` inside the tree (jumps once, hit area no longer matches, sticks) and moving
+  the panel into the root window as a moveable window (fixed on screen, always in the way).
+- A shrunk oversize strip used as a window `background` (EventWindow_Operative) can't get a `scale`:
+  `fix_oversize` keeps the background and adds an `iconType` `crisp_bg_<sprite>` with the scale on top of it.
+  Compare vfs paths with normcase/normpath - a mismatch once overwrote a scaled .gui with the vanilla one.
+- `supported_version` in the descriptor comes from the game version (`1.20.*`), not a constant.
 - Bitmap fonts can't be switched at runtime; custom fonts are a build-time option (CHANGE_FONT.bat / GUI).
 - Some mods (Equestria at War) ship PNG files with a .dds extension; `ddsio.read_dds` sniffs the content.
 - Mods without interface/gfx UI dirs are filtered by `crisp.mod_has_ui()` and don't trigger rebuilds.

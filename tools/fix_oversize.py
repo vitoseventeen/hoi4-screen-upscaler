@@ -14,6 +14,7 @@ LIMIT = 16384
 
 BLOCK = re.compile(r'(frameAnimatedSpriteType|spriteType)\s*=\s*\{', re.I)
 ELEM = re.compile(r'\b(iconType|buttonType|guiButtonType)\s*=\s*\{', re.I)
+BACKGROUND = re.compile(r'\bbackground\s*=\s*\{', re.I)
 
 
 def dims(p):
@@ -40,12 +41,13 @@ def _scale_users(mod, sprite, factor, log):
     for dp, dn, fn in os.walk(os.path.join(mod, 'interface')):
         for f in fn:
             if f.lower().endswith('.gui'):
-                files[os.path.join(dp, f)] = None
+                files[os.path.normpath(os.path.join(dp, f))] = None
+    have = {os.path.normcase(p) for p in files}  # vfs paths differ in case and slashes from os.walk ones
     try:  # .gui files the build did not change are not in the mod yet
         from common import vfs
         for key, (rel, ab) in vfs('interface', ('.gui',)).items():
-            dst = os.path.join(mod, rel)
-            if dst not in files and sprite.lower() in open(ab, 'rb').read().decode('latin-1').lower():
+            dst = os.path.normpath(os.path.join(mod, rel))
+            if os.path.normcase(dst) not in have and sprite.lower() in open(ab, 'rb').read().decode('latin-1').lower():
                 files[dst] = ab
     except Exception:
         pass
@@ -56,7 +58,7 @@ def _scale_users(mod, sprite, factor, log):
             continue
         out = text
         for blk, clean in _blocks(text, ELEM):
-            if not pat.search(clean):
+            if not pat.search(clean) or 'crisp_bg_' in clean:
                 continue
             sm = re.search(r'(\bscale\s*=\s*)(\d+(?:\.\d+)?)', clean, re.I)  # same length as blk
             if sm:
@@ -65,6 +67,16 @@ def _scale_users(mod, sprite, factor, log):
                 k = blk.find('{') + 1
                 nb = blk[:k] + '\n\t\t\tscale = %.4f' % factor + blk[k:]
             out = out.replace(blk, nb, 1)
+            n += 1
+        # a window `background` has no scale: keep it (the engine animates/drags it) and draw the sprite again
+        # on top as an icon at the intended size (EventWindow_Operative: the "spy caught" paper)
+        for blk, clean in _blocks(out, BACKGROUND):
+            if not pat.search(clean) or 'crisp_bg_' + sprite in out:
+                continue
+            icon = ('\n\t\ticonType = {\n\t\t\tname = "crisp_bg_%s"\n\t\t\tspriteType = "%s"\n'
+                    '\t\t\tposition = { x=0 y=0 }\n\t\t\tscale = %.4f\n\t\t\talwaystransparent = yes\n\t\t}'
+                    % (sprite, sprite, factor))
+            out = out.replace(blk, blk + icon, 1)
             n += 1
         if out != text:
             os.makedirs(os.path.dirname(dst), exist_ok=True)
