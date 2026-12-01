@@ -82,14 +82,96 @@ def process_text(text, kind, F):
     return ''.join(out), len(edits)
 
 
+CF_POS = re.compile(r'continuous_focus_position\s*=\s*\{([^}]*)\}')
+POS_Y = re.compile(r'(position\s*=\s*\{[^}]*?\by\s*=\s*)(-?\d+)')
+
+
+def continuous_focus_shift(F):
+    """Pixels to push the continuous focus panel down so it never lands on focuses.
+
+    The engine puts the panel at `continuous_focus_position` (common/national_focus, tree pixels). The tree is
+    F times taller, that number is not, and common/ can't be touched (checksum). The right place would be y*F,
+    i.e. y + (F-1)*y; one .gui serves every tree, so use the largest y of all trees: the panel is then at or
+    below its right place everywhere (shorter trees get some empty scroll space above it).
+    """
+    top = 0
+    for rel, ab in vfs('common/national_focus', ('.txt',)).values():
+        text = re.sub(r'#[^\n]*', '', open(ab, 'rb').read().decode('latin-1'))
+        for m in CF_POS.finditer(text):
+            y = re.search(r'\by\s*=\s*(-?\d+)', m.group(1))
+            if y:
+                top = max(top, int(y.group(1)))
+    return int(round((F - 1) * top))
+
+
+def shift_continuous_focus(text, K):
+    """Move the content of `continuous_focus_window` K px down inside the window (already scaled text).
+
+    The window itself stays where the engine puts it and gets K px taller (so the scroll area still reaches the
+    panel); its background and drag_scroll move into an inner window, the top K px stay empty and click-through.
+    """
+    m = re.search(r'name\s*=\s*"continuous_focus_window"', text)
+    if not m or K <= 0 or 'continuous_focus_bg' in text:
+        return text
+    start = text.index('{', text.rfind('containerWindowType', 0, m.start()))
+    depth, end = 0, None
+    for i in range(start, len(text)):
+        if text[i] == '{':
+            depth += 1
+        elif text[i] == '}':
+            depth -= 1
+            if depth == 0:
+                end = i
+                break
+    if end is None:
+        return text
+    body = text[start + 1:end]
+    sm = re.search(r'size\s*=\s*\{\s*width\s*=\s*(\d+)\s+height\s*=\s*(\d+)\s*\}', body)
+    if not sm:
+        return text
+    w, h = int(sm.group(1)), int(sm.group(2))
+    bg = re.search(r'\n[ \t]*background\s*=\s*\{[^}]*\}', body)
+    drag = re.search(r'\n[ \t]*drag_scroll\s*=\s*\{[^}]*\}', body)
+    if not bg:
+        return text
+    # children: add K to the y of every `position` that belongs to a direct child
+    out, depth, i = [], 0, 0
+    for t in re.finditer(r'[{}]|position\s*=\s*\{[^}]*\}', body):
+        tok = t.group(0)
+        if tok == '{':
+            depth += 1
+        elif tok == '}':
+            depth -= 1
+        elif depth == 1:
+            out.append(body[i:t.start()])
+            out.append(POS_Y.sub(lambda g: g.group(1) + str(int(g.group(2)) + K), tok, count=1))
+            i = t.end()
+    out.append(body[i:])
+    body = ''.join(out)
+    inner = ('\n\t\t\t\t\tcontainerWindowType = {\n\t\t\t\t\t\tname = "continuous_focus_bg"\n'
+             '\t\t\t\t\t\tposition = { x=0 y=%d }\n\t\t\t\t\t\tsize = { width = %d height = %d }\n%s%s\n\t\t\t\t\t}'
+             % (K, w, h, ('\t' + drag.group(0).strip('\n') + '\n') if drag else '',
+                bg.group(0).strip('\n').replace('\n', '\n\t')))
+    if drag:
+        body = body.replace(drag.group(0), '', 1)
+    body = body.replace(bg.group(0), inner, 1)
+    body = body.replace(sm.group(0), 'size = { width = %d height = %d }' % (w, h + K), 1)
+    return text[:start + 1] + body + text[end:]
+
+
 def main(F, mod):
     files = vfs('interface', ('.gui', '.gfx'))
     total = 0
     nfiles = 0
+    shift = continuous_focus_shift(F)
     for key, (rel, ab) in sorted(files.items()):
         kind = 'gui' if rel.lower().endswith('.gui') else 'gfx'
         text = open(ab, 'rb').read().decode('latin-1')
         new, n = process_text(text, kind, F)
+        if kind == 'gui' and shift and 'continuous_focus_window' in text:
+            moved = shift_continuous_focus(new or text, shift)
+            if moved != (new or text):
+                new, n = moved, n + 1
         if new is None:
             continue
         dst = os.path.join(mod, rel)
