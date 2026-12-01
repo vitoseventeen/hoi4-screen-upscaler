@@ -189,8 +189,8 @@ class App(tk.Tk):
         self.title(TITLE)
         self.k = max(1.0, self.winfo_fpixels('1i') / 96.0)  # display scaling (125% -> 1.25)
         self.tk.call('tk', 'scaling', self.winfo_fpixels('1i') / 72.0)
-        self.geometry('%dx%d' % (1080 * self.k, 640 * self.k))
-        self.minsize(int(960 * self.k), int(600 * self.k))
+        self.geometry('%dx%d' % (1080 * self.k, 740 * self.k))
+        self.minsize(int(960 * self.k), int(710 * self.k))
         self.ff = 'Segoe UI' if os.name == 'nt' else 'TkDefaultFont'
         try:
             ico = os.path.join(HERE, 'icon.png')
@@ -217,6 +217,7 @@ class App(tk.Tk):
         self.preset = tk.StringVar(value=crisp.preset_for(sh))
         self.scr_w = tk.StringVar(value=str(sw))
         self.scr_h = tk.StringVar(value=str(sh))
+        self.screen = tk.StringVar(value=self.screen_label(sw, sh))
         self.custom = tk.StringVar(value='%.2f' % crisp.recommended_scale(sh))
         self.font = tk.StringVar(value='crisp')
         self.font_label = tk.StringVar()
@@ -238,6 +239,7 @@ class App(tk.Tk):
             v.trace_add('write', lambda *a: self.on_scale())
         self.custom_on.trace_add('write', lambda *a: self.mode.set('custom' if self.custom_on.get() else 'preset'))
         self.scr_h.trace_add('write', lambda *a: self.on_screen())
+        self.scr_w.trace_add('write', lambda *a: self.on_screen())
         self.use_playset.trace_add('write', lambda *a: self.update_size())
         self.font.trace_add('write', lambda *a: self.auto_preview())
         self.sysfont.trace_add('write', lambda *a: self.font.get() == 'system' and self.auto_preview())
@@ -312,8 +314,13 @@ class App(tk.Tk):
         self.custom_holder.pack(fill='x', padx=X)
         c = self.custom_box = tk.Frame(self.custom_holder, bg=SIDE)
         digits = (self.register(lambda v: v == '' or (v.isdigit() and len(v) <= 5)), '%P')
-        r = tk.Frame(c, bg=SIDE); r.pack(fill='x', pady=(px(4), 0))
-        tk.Label(r, text=self.t('screen'), font=(ff, 9), bg=SIDE, fg=FG).pack(side='left')
+        tk.Label(c, text=self.t('screen'), font=(ff, 9), bg=SIDE, fg=FG).pack(anchor='w', pady=(px(4), px(2)))
+        self.screen_box = ttk.Combobox(c, textvariable=self.screen, values=[x[0] for x in self.crisp.SCREENS],
+                                       state='readonly', font=(ff, 10))
+        self.screen_box.pack(fill='x')
+        self.screen_box.bind('<<ComboboxSelected>>', lambda e: self.pick_screen())
+        r = tk.Frame(c, bg=SIDE); r.pack(fill='x', pady=(px(6), 0))
+        tk.Label(r, text=self.t('own_res'), font=(ff, 9), bg=SIDE, fg=MUT).pack(side='left')
         ttk.Entry(r, textvariable=self.scr_h, width=6, justify='center', validate='key',
                   validatecommand=digits, font=(ff, 10)).pack(side='right')
         tk.Label(r, text='×', font=(ff, 10), bg=SIDE, fg=MUT).pack(side='right', padx=px(4))
@@ -649,11 +656,28 @@ class App(tk.Tk):
             return float(self.custom.get())
         return dict(self.crisp.PRESETS)[self.preset.get()]
 
+    def screen_label(self, w, h):
+        """The entry of the screen list with this resolution, '' when it is not in the list."""
+        return next((x[0] for x in self.crisp.SCREENS if '(%sx%s)' % (w, h) in x[0]), '')
+
+    def pick_screen(self):
+        """A screen from the list fills in its resolution (which then suggests the size)."""
+        m = re.search(r'\((\d+)x(\d+)\)', self.screen.get())
+        if m:
+            self.scr_w.set(m.group(1))
+            self.scr_h.set(m.group(2))
+
     def on_screen(self):
         """A typed screen height suggests the size; anything that is not a sensible height is ignored."""
-        h = self.scr_h.get()
+        w, h = self.scr_w.get(), self.scr_h.get()
+        label = self.screen_label(w, h)
+        if self.screen.get() != label:
+            self.screen.set(label)  # empty: a resolution of your own
         if h.isdigit() and 480 <= int(h) <= 20000:
-            self.custom.set('%.2f' % self.crisp.recommended_scale(int(h)))
+            new = '%.2f' % self.crisp.recommended_scale(int(h))
+            if self.custom.get() != new and getattr(self, '_last_h', None) != h:
+                self.custom.set(new)
+            self._last_h = h
 
     def update_mode_state(self):
         """Custom size on: its rows appear and the preset list is greyed out."""
@@ -801,6 +825,13 @@ def selftest(out_png):
             assert app.scale() == crisp.recommended_scale(1440)
             app.scr_h.set('2160')
             assert app.scale() == crisp.recommended_scale(2160)
+            for label, h in crisp.SCREENS:
+                app.screen.set(label)
+                app.pick_screen()
+                assert app.scr_h.get() == str(h) and app.screen.get() == label, label
+                assert app.scale() == crisp.recommended_scale(h), label
+            app.scr_w.set('1234')
+            assert app.screen.get() == ''
             app.custom_on.set(False)
             assert crisp.is_preset(app.scale())
             for i in (2, 0):

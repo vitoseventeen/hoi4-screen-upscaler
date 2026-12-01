@@ -17,6 +17,7 @@ LANGS = [  # code, name shown in the menu, Windows primary language ids
 STR = {}
 
 STR['en'] = {
+    'own_res': 'or type your own',
     'size': 'Interface size', 'custom': 'Custom size', 'screen': 'Your screen', 'scale': 'Size',
     'custom_note': 'Not tested: small misalignments are possible',
     'font': 'Font', 'f_crisp': 'Crisp (default)', 'f_hoi4': 'Original HOI4 weight',
@@ -50,7 +51,7 @@ at the size you choose, and the game runs at UI scale 1.0.
 How to use
 1. Close the Paradox launcher and the game.
 2. Interface size: the value for your screen is already chosen. "1440p - x1.4" looks as big as
-   the in-game UI scale 1.4. Custom size: type your screen resolution and pick any size from 1.0 to 2.5.
+   the in-game UI scale 1.4. Custom size: choose your screen from the list or type its resolution, then pick any size from 1.0 to 2.5.
 3. Playset: choose the launcher playset you play with. "Also sharpen the mods" makes the interface
    of its mods sharp too.
 4. Press Install. The first time takes 5-15 minutes. Then start the game from the launcher.
@@ -65,6 +66,7 @@ Mod folder: Documents/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<size>
 }
 
 STR['ru'] = {
+    'own_res': 'или впишите своё',
     'size': 'Размер интерфейса', 'custom': 'Свой размер', 'screen': 'Ваш экран', 'scale': 'Размер',
     'custom_note': 'Не проверено: возможны мелкие смещения',
     'font': 'Шрифт', 'f_crisp': 'Crisp (по умолчанию)', 'f_hoi4': 'Толщина как в HOI4',
@@ -98,7 +100,7 @@ STR['ru'] = {
 Как пользоваться
 1. Закройте лаунчер Paradox и игру.
 2. Размер интерфейса: значение для вашего экрана уже выбрано. «1440p - x1.4» выглядит как
-   масштаб 1.4 в игре. Свой размер: впишите разрешение экрана и выберите любой размер от 1.0 до 2.5.
+   масштаб 1.4 в игре. Свой размер: выберите экран из списка или впишите его разрешение, потом выберите любой размер от 1.0 до 2.5.
 3. Плейсет: выберите плейсет лаунчера, в который играете. «Сделать чёткими и моды» делает чётким
    и интерфейс его модов.
 4. Нажмите «Установить». Первый раз это 5-15 минут. Потом запускайте игру из лаунчера.
@@ -113,6 +115,7 @@ STR['ru'] = {
 }
 
 STR['uk'] = {
+    'own_res': 'або впишіть своє',
     'size': 'Розмір інтерфейсу', 'custom': 'Свій розмір', 'screen': 'Ваш екран', 'scale': 'Розмір',
     'custom_note': 'Не перевірено: можливі дрібні зміщення',
     'font': 'Шрифт', 'f_crisp': 'Crisp (типовий)', 'f_hoi4': 'Товщина як у HOI4',
@@ -146,7 +149,7 @@ STR['uk'] = {
 Як користуватися
 1. Закрийте лаунчер Paradox і гру.
 2. Розмір інтерфейсу: значення для вашого екрана вже вибрано. «1440p - x1.4» виглядає як
-   масштаб 1.4 у грі. Свій розмір: впишіть роздільність екрана й виберіть будь-який розмір від 1.0 до 2.5.
+   масштаб 1.4 у грі. Свій розмір: виберіть екран зі списку або впишіть його роздільність, потім виберіть будь-який розмір від 1.0 до 2.5.
 3. Плейсет: виберіть плейсет лаунчера, у який граєте. «Зробити чіткими й моди» робить чітким
    і інтерфейс його модів.
 4. Натисніть «Встановити». Першого разу це 5-15 хвилин. Потім запускайте гру з лаунчера.
@@ -161,6 +164,7 @@ STR['uk'] = {
 }
 
 STR['cs'] = {
+    'own_res': 'nebo zadejte vlastní',
     'size': 'Velikost rozhraní', 'custom': 'Vlastní velikost', 'screen': 'Vaše obrazovka', 'scale': 'Velikost',
     'custom_note': 'Netestováno: možné drobné posuny',
     'font': 'Písmo', 'f_crisp': 'Crisp (výchozí)', 'f_hoi4': 'Tloušťka jako v HOI4',
@@ -194,7 +198,7 @@ rovnou ve zvolené velikosti a hra běží s měřítkem 1.0.
 Jak na to
 1. Zavřete Paradox launcher a hru.
 2. Velikost rozhraní: hodnota pro vaši obrazovku je už vybraná. „1440p - x1.4“ vypadá stejně velké
-   jako měřítko 1.4 ve hře. Vlastní velikost: zadejte rozlišení obrazovky a zvolte velikost od 1.0 do 2.5.
+   jako měřítko 1.4 ve hře. Vlastní velikost: vyberte obrazovku ze seznamu nebo zadejte její rozlišení a zvolte velikost od 1.0 do 2.5.
 3. Playset: vyberte playset launcheru, se kterým hrajete. „Zaostřit i módy“ zaostří také
    rozhraní jeho módů.
 4. Klikněte na „Nainstalovat“. Poprvé to trvá 5-15 minut. Potom spusťte hru z launcheru.
@@ -209,6 +213,7 @@ Složka módu: Dokumenty/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<vel
 }
 
 STR['pl'] = {
+    'own_res': 'lub wpisz własną',
     'size': 'Rozmiar interfejsu', 'custom': 'Własny rozmiar', 'screen': 'Twój ekran', 'scale': 'Rozmiar',
     'custom_note': 'Nietestowane: możliwe drobne przesunięcia',
     'font': 'Czcionka', 'f_crisp': 'Crisp (domyślna)', 'f_hoi4': 'Grubość jak w HOI4',
@@ -242,7 +247,7 @@ od razu w wybranym rozmiarze, a gra działa ze skalą 1.0.
 Jak używać
 1. Zamknij launcher Paradox i grę.
 2. Rozmiar interfejsu: wartość dla twojego ekranu jest już wybrana. „1440p - x1.4” wygląda tak jak
-   skala 1.4 w grze. Własny rozmiar: wpisz rozdzielczość ekranu i wybierz rozmiar od 1.0 do 2.5.
+   skala 1.4 w grze. Własny rozmiar: wybierz ekran z listy lub wpisz jego rozdzielczość i wybierz rozmiar od 1.0 do 2.5.
 3. Playset: wybierz playset launchera, z którym grasz. „Wyostrz także mody” wyostrza również
    interfejs jego modów.
 4. Kliknij „Zainstaluj”. Za pierwszym razem trwa to 5-15 minut. Potem uruchom grę z launchera.
@@ -257,6 +262,7 @@ Folder moda: Dokumenty/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<rozmi
 }
 
 STR['de'] = {
+    'own_res': 'oder selbst eintippen',
     'size': 'Größe der Oberfläche', 'custom': 'Eigene Größe', 'screen': 'Dein Bildschirm', 'scale': 'Größe',
     'custom_note': 'Nicht getestet: kleine Verschiebungen möglich',
     'font': 'Schrift', 'f_crisp': 'Crisp (Standard)', 'f_hoi4': 'Originale HOI4-Stärke',
@@ -290,7 +296,7 @@ die Oberfläche direkt in der gewählten Größe, und das Spiel läuft mit UI-Sk
 So geht's
 1. Schließe den Paradox-Launcher und das Spiel.
 2. Größe der Oberfläche: Der Wert für deinen Bildschirm ist schon gewählt. „1440p - x1.4“ wirkt so groß
-   wie UI-Skalierung 1.4 im Spiel. Eigene Größe: Auflösung eintippen und eine Größe von 1.0 bis 2.5 wählen.
+   wie UI-Skalierung 1.4 im Spiel. Eigene Größe: Bildschirm aus der Liste wählen oder Auflösung eintippen und eine Größe von 1.0 bis 2.5 wählen.
 3. Playset: Wähle das Launcher-Playset, mit dem du spielst. „Auch die Mods schärfen“ macht auch
    die Oberfläche seiner Mods scharf.
 4. Klicke auf „Installieren“. Beim ersten Mal dauert es 5-15 Minuten. Starte dann das Spiel über den Launcher.
@@ -305,6 +311,7 @@ Mod-Ordner: Dokumente/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<Größ
 }
 
 STR['fr'] = {
+    'own_res': 'ou saisissez la vôtre',
     'size': "Taille de l'interface", 'custom': 'Taille personnalisée', 'screen': 'Votre écran', 'scale': 'Taille',
     'custom_note': 'Non testé : de légers décalages sont possibles',
     'font': 'Police', 'f_crisp': 'Crisp (par défaut)', 'f_hoi4': "Graisse d'origine de HOI4",
@@ -338,7 +345,7 @@ directement à la taille choisie, et le jeu tourne avec une échelle de 1.0.
 Mode d'emploi
 1. Fermez le launcher Paradox et le jeu.
 2. Taille de l'interface : la valeur adaptée à votre écran est déjà choisie. « 1440p - x1.4 » paraît aussi
-   grand que l'échelle 1.4 du jeu. Taille personnalisée : saisissez la résolution de votre écran et
+   grand que l'échelle 1.4 du jeu. Taille personnalisée : choisissez votre écran dans la liste ou saisissez sa résolution et
    choisissez une taille de 1.0 à 2.5.
 3. Playset : choisissez le playset du launcher avec lequel vous jouez. « Rendre aussi les mods nets »
    rend nette l'interface de ses mods.
@@ -354,6 +361,7 @@ Dossier du mod : Documents/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<t
 }
 
 STR['es'] = {
+    'own_res': 'o escribe la tuya',
     'size': 'Tamaño de la interfaz', 'custom': 'Tamaño personalizado', 'screen': 'Tu pantalla', 'scale': 'Tamaño',
     'custom_note': 'No probado: puede haber pequeños desajustes',
     'font': 'Fuente', 'f_crisp': 'Crisp (predeterminada)', 'f_hoi4': 'Grosor original de HOI4',
@@ -387,7 +395,7 @@ la interfaz directamente al tamaño que elijas, y el juego funciona con escala 1
 Cómo usarlo
 1. Cierra el launcher de Paradox y el juego.
 2. Tamaño de la interfaz: el valor para tu pantalla ya está elegido. «1440p - x1.4» se ve tan grande como
-   la escala 1.4 del juego. Tamaño personalizado: escribe la resolución de tu pantalla y elige un tamaño de 1.0 a 2.5.
+   la escala 1.4 del juego. Tamaño personalizado: elige tu pantalla en la lista o escribe su resolución y elige un tamaño de 1.0 a 2.5.
 3. Playset: elige el playset del launcher con el que juegas. «Hacer nítidos también los mods» mejora
    también la interfaz de sus mods.
 4. Pulsa «Instalar». La primera vez tarda 5-15 minutos. Después inicia el juego desde el launcher.
@@ -402,6 +410,7 @@ Carpeta del mod: Documentos/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<
 }
 
 STR['pt'] = {
+    'own_res': 'ou digite a sua',
     'size': 'Tamanho da interface', 'custom': 'Tamanho personalizado', 'screen': 'Sua tela', 'scale': 'Tamanho',
     'custom_note': 'Não testado: pequenos desalinhamentos são possíveis',
     'font': 'Fonte', 'f_crisp': 'Crisp (padrão)', 'f_hoi4': 'Espessura original do HOI4',
@@ -435,7 +444,7 @@ a interface já no tamanho escolhido, e o jogo roda com escala 1.0.
 Como usar
 1. Feche o launcher da Paradox e o jogo.
 2. Tamanho da interface: o valor para a sua tela já está escolhido. "1440p - x1.4" fica tão grande quanto
-   a escala 1.4 do jogo. Tamanho personalizado: digite a resolução da sua tela e escolha um tamanho de 1.0 a 2.5.
+   a escala 1.4 do jogo. Tamanho personalizado: escolha sua tela na lista ou digite a resolução dela e escolha um tamanho de 1.0 a 2.5.
 3. Playset: escolha o playset do launcher com que você joga. "Deixar os mods nítidos também" melhora
    também a interface dos mods dele.
 4. Clique em "Instalar". A primeira vez leva 5-15 minutos. Depois inicie o jogo pelo launcher.
@@ -450,6 +459,7 @@ Pasta do mod: Documentos/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<tam
 }
 
 STR['tr'] = {
+    'own_res': 'veya kendiniz yazın',
     'size': 'Arayüz boyutu', 'custom': 'Özel boyut', 'screen': 'Ekranınız', 'scale': 'Boyut',
     'custom_note': 'Test edilmedi: küçük kaymalar olabilir',
     'font': 'Yazı tipi', 'f_crisp': 'Crisp (varsayılan)', 'f_hoi4': 'Özgün HOI4 kalınlığı',
@@ -483,7 +493,7 @@ seçtiğiniz boyutta oluşturur ve oyun 1.0 arayüz ölçeğiyle çalışır.
 Nasıl kullanılır
 1. Paradox launcher'ı ve oyunu kapatın.
 2. Arayüz boyutu: ekranınıza uygun değer zaten seçili. "1440p - x1.4", oyundaki 1.4 ölçeği kadar büyük
-   görünür. Özel boyut: ekran çözünürlüğünüzü yazın ve 1.0 ile 2.5 arasında bir boyut seçin.
+   görünür. Özel boyut: ekranınızı listeden seçin veya çözünürlüğünü yazın ve 1.0 ile 2.5 arasında bir boyut seçin.
 3. Playset: oynadığınız launcher playsetini seçin. "Modları da netleştir" o playsetteki modların
    arayüzünü de netleştirir.
 4. "Kur"a basın. İlk seferde 5-15 dakika sürer. Sonra oyunu launcher'dan başlatın.
@@ -498,6 +508,7 @@ Mod klasörü: Belgeler/Paradox Interactive/Hearts of Iron IV/mod/crisp_ui_<boyu
 }
 
 STR['zh'] = {
+    'own_res': '或自行输入',
     'size': '界面大小', 'custom': '自定义大小', 'screen': '你的屏幕', 'scale': '大小',
     'custom_note': '未经测试：可能有轻微错位',
     'font': '字体', 'f_crisp': 'Crisp（默认）', 'f_hoi4': 'HOI4 原版粗细',
@@ -530,7 +541,7 @@ STR['zh'] = {
 使用方法
 1. 关闭 Paradox 启动器和游戏。
 2. 界面大小：已为你的屏幕选好数值。“1440p - x1.4”看起来与游戏内 1.4 缩放一样大。
-   自定义大小：输入你的屏幕分辨率，并选择 1.0 到 2.5 之间的任意大小。
+   自定义大小：从列表中选择你的屏幕或输入其分辨率，并选择 1.0 到 2.5 之间的任意大小。
 3. 播放集：选择你游玩时使用的启动器播放集。“同时让模组变清晰”会让其中模组的界面也变清晰。
 4. 点击“安装”。第一次需要 5-15 分钟。之后从启动器启动游戏。
 
