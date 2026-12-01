@@ -68,6 +68,7 @@ BUTTON = ('gfx/interface/button_221x34.dds', 'hoi_18mbs', 'Load Game  |  Заг�
 
 
 LABELS = {'vanilla': 'Now: game UI scale x%s (blurry)', 'crisp': 'With Crisp UI (sharp)', 'zoom': 'Magnifier x3:'}  # the app replaces these when translated
+LABEL_TTF = None  # (bold, regular) font files for the labels when the bundled font lacks the script
 
 
 def _button(common, crisp_dir, F):
@@ -127,8 +128,10 @@ def make(common, crisp_dir, F, width=720):
         pairs.append((_text(common, van, F, text, True), _text(common, new, 1, text, False)))
     ttf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ttf')
     try:  # bundled font: the PIL default font has no Cyrillic
-        hf = ImageFont.truetype(os.path.join(ttf, 'PT_Sans-Web-Bold.ttf'), 15)
-        sf = ImageFont.truetype(os.path.join(ttf, 'PT_Sans-Web-Regular.ttf'), 13)
+        bold, regular = LABEL_TTF or (os.path.join(ttf, 'PT_Sans-Web-Bold.ttf'),
+                                      os.path.join(ttf, 'PT_Sans-Web-Regular.ttf'))
+        hf = ImageFont.truetype(bold, 15)
+        sf = ImageFont.truetype(regular, 13)
     except Exception:
         hf = sf = None
     gap, m, head = 6, 8, 24
