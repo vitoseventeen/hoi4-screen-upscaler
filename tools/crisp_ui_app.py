@@ -274,6 +274,7 @@ class App(tk.Tk):
         import preview
         preview.LABELS = {'vanilla': self.t('pv_vanilla'), 'crisp': self.t('pv_crisp'), 'zoom': self.t('pv_zoom')}
         preview.LABEL_TTF = None
+        preview.set_language(self.lang)
         if self.lang == 'zh':  # the bundled label font has no Chinese
             fd = system_font_dirs()[0]
             pair = [os.path.join(fd, n) for n in ('msyhbd.ttc', 'msyh.ttc')]
@@ -762,7 +763,7 @@ class App(tk.Tk):
             tmp = tempfile.mkdtemp(prefix='crispui_')
             try:
                 fontgen.run(F, tmp, only=preview.FONTS, log=lambda m: None)
-                img = preview.make(self.common, tmp, F, width=int(690 * self.k))
+                img = preview.make(self.common, tmp, F, width=int(664 * self.k))
             finally:
                 import shutil
                 shutil.rmtree(tmp, ignore_errors=True)
