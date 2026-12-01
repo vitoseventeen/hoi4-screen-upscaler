@@ -38,7 +38,7 @@ Playing with UI mods (Kaiserreich, Millennium Dawn, Equestria at War...) or anot
 Use the free CrispUI.exe from GitHub: it builds the mod for your own playset and screen.
 
 Chinese / Japanese / Korean fonts are not included in this item.
-Made with the help of an AI assistant (Claude); the code is open source (MIT).
+Made with the help of an AI assistant. The code is open source (MIT).
 ```
 
 ## Tags

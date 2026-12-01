@@ -75,8 +75,7 @@
 - Chinese, Japanese and Korean fonts are only upscaled.
 - Scripted GUIs that set pixel positions from script files in `common/` are not scaled.
 ## How this was made
-This project was developed with the help of an AI assistant (Claude by Anthropic, used through Claude Code):
-the analysis of the game files, the tools and the documentation were written in conversation with it and
-tested on a real installation. All code is open source under the MIT licence so anyone can read, check and
-improve it. The tools only read the game files on your own computer and write a mod into your mod folder;
+This project was developed with the help of an AI assistant.
+All code is open source under the MIT licence so anyone can read, check and improve it.
+The tools only read the game files on your own computer and write a mod into your mod folder;
 they do not download anything, collect data or change files that affect the ironman checksum.
