@@ -7,8 +7,8 @@ from fontgen import parse_fnt
 from ddsio import read_any
 
 FONTS = ['hoi_18mbs', 'hoi_18mbs_cryllic', 'hoi_16mbs', 'hoi_16mbs_cryllic']
-LINES = [('hoi_18mbs', 'Germany  |  Германия  1936'),
-         ('hoi_16mbs', 'Political Power +1.50  Политическая власть')]
+LINES = [('hoi_18mbs', 'Germany 1936  -  National Focus'),
+         ('hoi_16mbs', 'Political Power +1.50   Stability 62%')]
 
 
 class BMFont:
@@ -64,7 +64,19 @@ def _bg(common, w, h):
     return base
 
 
-BUTTON = ('gfx/interface/button_221x34.dds', 'hoi_18mbs', 'Load Game  |  Загрузить игру')
+BUTTON = ('gfx/interface/button_221x34.dds', 'hoi_18mbs', 'Load Game')
+
+SAMPLES = {  # button, line 1, line 2 - game text in the language of the window (English for the rest)
+    'en': ('Load Game', 'Germany 1936  -  National Focus', 'Political Power +1.50   Stability 62%'),
+    'ru': ('Загрузить игру', 'Германия 1936  -  Национальный фокус', 'Полит. власть +1.50   Стабильность 62%'),
+}
+
+
+def set_language(lang):
+    global BUTTON, LINES
+    b, l1, l2 = SAMPLES.get(lang, SAMPLES['en'])
+    BUTTON = BUTTON[:2] + (b,)
+    LINES = [(LINES[0][0], l1), (LINES[1][0], l2)]
 
 
 LABELS = {'vanilla': 'Now: game UI scale x%s (blurry)', 'crisp': 'With Crisp UI (sharp)', 'zoom': 'Magnifier x3:'}  # the app replaces these when translated
@@ -144,7 +156,7 @@ def make(common, crisp_dir, F, width=720):
     zw = colw // Z
     zooms = []
     for _, _, ims in cols:
-        src = ims[1]  # "Germany | Германия 1936"
+        src = ims[1]  # the first text line
         crop = src.crop((0, 0, min(zw, src.size[0]), src.size[1]))
         zooms.append(crop.resize((crop.size[0] * Z, crop.size[1] * Z), Image.NEAREST))
     zh = max(z.size[1] for z in zooms)
