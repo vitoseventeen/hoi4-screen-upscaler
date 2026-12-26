@@ -27,24 +27,20 @@ jobs:
         working-directory: tools
         run: python -c "import i18n; i18n.check(); print(len(i18n.LANGS), 'languages ok')"
 
-      - name: Build the exe
-        working-directory: tools
-        run: >
-          python -m PyInstaller --clean --noconfirm --onefile --windowed --name CrispUI
-          --icon icon.ico --add-data "ttf;ttf" --add-data "icon.png;."
-          --hidden-import scipy.ndimage crisp_ui_app.py
-
-      - name: Checksum
-        working-directory: tools/dist
+      - name: Build the exe and pack it
         shell: bash
-        run: sha256sum CrispUI.exe | tee CrispUI.exe.sha256
+        run: |
+          # tag v1.1 -> version 1.1; a manual run has no tag
+          case "$GITHUB_REF" in refs/tags/v*) VER="${GITHUB_REF_NAME#v}" ;; *) VER=0.0 ;; esac
+          python tools/build_exe.py "$VER"
+          cat dist/*.sha256
 
       - uses: actions/upload-artifact@v4
         with:
           name: CrispUI
           path: |
-            tools/dist/CrispUI.exe
-            tools/dist/CrispUI.exe.sha256
+            dist/CrispUI-*.zip
+            dist/CrispUI-*.zip.sha256
 
       - name: Publish the release
         if: startsWith(github.ref, 'refs/tags/')
@@ -56,5 +52,6 @@ jobs:
             echo "Release $GITHUB_REF_NAME already exists, nothing to publish"
             exit 0
           fi
-          gh release create "$GITHUB_REF_NAME" tools/dist/CrispUI.exe tools/dist/CrispUI.exe.sha256 \
-            --title "Crisp UI $GITHUB_REF_NAME" --generate-notes
+          gh release create "$GITHUB_REF_NAME" dist/CrispUI-*.zip dist/CrispUI-*.zip.sha256 \
+            --title "Crisp UI $GITHUB_REF_NAME" --generate-notes \
+            --notes "**Before extracting:** right-click the zip > Properties > Unblock > OK. The exe is not code-signed yet, so Windows may show \"Windows protected your PC\" (More info > Run anyway)."

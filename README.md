@@ -7,13 +7,20 @@ Works with Ironman and achievements (only `gfx/` and `interface/` are touched).
 
 ## Installation
 
-1. Download `CrispUI.exe` from [Releases](https://github.com/vitoseventeen/hoi4-screen-upscaler/releases).
+1. Download `CrispUI-<version>.zip` from [Releases](https://github.com/vitoseventeen/hoi4-screen-upscaler/releases) and extract the whole folder.
 2. Close the launcher and the game.
-3. Run `CrispUI.exe`, pick your size, font, and playset, then press **Install**.
+3. Run `CrispUI.exe` from that folder (keep `_internal` next to it), pick your size, font, and playset, then press **Install**.
 4. Launch the game. Crisp UI is enabled and UI scale is set to 1.0 automatically.
 
 The app detects your screen and suggests the right size. You can also pick a custom scale (1.0 -- 2.5).
 If the game or a mod updates, the app will tell you — just press Install again.
+
+### "Windows protected your PC"
+
+The exe is not code-signed yet, so Windows SmartScreen warns about it. Before extracting, right-click the zip →
+**Properties** → tick **Unblock** → **OK**. If you already see the warning: **More info** → **Run anyway**.
+Only do this for a zip from the Releases page; its SHA-256 is in the `.sha256` file next to it.
+You can also [run it with Python](#running-with-python-without-the-exe) instead.
 
 ### Mods
 
@@ -65,11 +72,11 @@ If the game isn't found automatically, set `HOI4_GAME` to the game folder.
 ### Building the exe
 
 ```
-pip install pyinstaller
-cd tools
-python -m PyInstaller --clean --onefile --windowed --name CrispUI --icon icon.ico \
-  --add-data "ttf;ttf" --add-data "icon.png;." --hidden-import scipy.ndimage crisp_ui_app.py
+pip install -r requirements.txt pyinstaller
+python tools/build_exe.py 1.1
 ```
+
+The result is `dist/CrispUI-1.1.zip`.
 
 ## Licence
 
