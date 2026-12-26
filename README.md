@@ -30,24 +30,31 @@ Each modded playset gets its own build. Mods without UI files are ignored.
 Latin and Cyrillic are always sharp. CJK fonts are upscaled (not re-rendered) and only included
 when the game language is Chinese, Japanese, or Korean.
 
-## Prebuilt archives
+## Languages
 
-| Archive | For |
-|---|---|
-| `CrispUI_x1.25.zip` | 1440p, like UI scale 1.25 |
-| `CrispUI_x1.4.zip`  | 1440p, like UI scale 1.4 |
-| `CrispUI_x1.9.zip`  | 4K, same physical size as 1440p x1.25 |
-| `CrispUI_x2.1.zip`  | 4K, same physical size as 1440p x1.4 |
+The app window is available in 11 languages: English, Русский, Українська, Čeština, Polski, Deutsch,
+Français, Español, Português (Brasil), Türkçe, 简体中文.
 
-Unzip into `Documents/Paradox Interactive/Hearts of Iron IV/mod/`, enable the mod in a launcher playset,
-and set **UI Scale = 1.0** in game settings. For other sizes or mod playsets, use `CrispUI.exe`.
+On Windows the app starts in your system language, or in English if it isn't on the list.
+You can switch it any time with the language menu in the window.
 
-## Running from source
+## Running with Python (without the exe)
+
+You need [Python 3](https://www.python.org/downloads/) (tested on 3.13).
 
 ```
-pip install -r requirements.txt
-python tools/crisp_ui_app.py                       # GUI (same as the exe)
-python tools/crisp.py build --scale 1.4 --playset  # CLI
+git clone https://github.com/vitoseventeen/hoi4-screen-upscaler.git
+cd hoi4-screen-upscaler
+python -m pip install -r requirements.txt
+python tools/crisp_ui_app.py
+```
+
+This opens the same window as `CrispUI.exe`. Instead of `git clone` you can also use **Code → Download ZIP** on GitHub.
+
+Command line, without the window:
+
+```
+python tools/crisp.py build --scale 1.4 --playset
 ```
 
 Options: `--scale 1.0..2.5`, `--font crisp|hoi4|custom --font-file a.ttf;b.ttf`,
@@ -68,5 +75,3 @@ python -m PyInstaller --clean --onefile --windowed --name CrispUI --icon icon.ic
 
 Code: MIT (see `LICENSE`). Fonts in `tools/ttf/`: Ubuntu Font Licence / SIL OFL.
 Hearts of Iron IV assets belong to Paradox Interactive.
-
-This project was developed with the help of an AI assistant.

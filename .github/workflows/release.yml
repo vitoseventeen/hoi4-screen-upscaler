@@ -51,6 +51,10 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" tools/dist/CrispUI.exe tools/dist/CrispUI.exe.sha256
-          --title "Crisp UI $GITHUB_REF_NAME" --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "Release $GITHUB_REF_NAME already exists, nothing to publish"
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" tools/dist/CrispUI.exe tools/dist/CrispUI.exe.sha256 \
+            --title "Crisp UI $GITHUB_REF_NAME" --generate-notes
